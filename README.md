@@ -4,7 +4,7 @@ Vite + React + TypeScript で構成した静的 SPA です。サーバーサイ�
 
 ソースは `apps/src/`（このリポジトリの `src/`）にあります。`components/` には props で表示内容を受け取る共通 UI のみを置き、シナリオなどアプリ固有の要素は `features/` に置きます。
 
-URL は `src/constants/routes.ts`、URL と画面の対応は `src/routes/AppRouter.tsx`、ページ単位のレイアウトは `src/pages/` に配置します。`BrowserRouter` で `https://imada-s.github.io/apps/kisaragi-station` 形式の URL を使い、GitHub Pages 用の `public/404.html` で直接アクセス時のパスを復元します。
+URL は `src/constants/routes.ts`、URL と画面の対応は `src/routes/AppRouter.tsx`、ページ単位のレイアウトは `src/pages/` に配置します。GitHub Pages でパス直アクセス時の 404 を避けるため `HashRouter` を使い、公開 URL は `https://imada-s.github.io/apps/#/kisaragi-station` 形式です。
 
 ## 開発・ビルド
 
@@ -15,4 +15,4 @@ URL は `src/constants/routes.ts`、URL と画面の対応は `src/routes/AppRou
 
 ## GitHub Pages
 
-`.github/workflows/deploy.yml` が `main` または `master` への push 時にビルドし、ルートの `dist/` を公開します。GitHub リポジトリの **Settings → Pages → Build and deployment → Source** を **GitHub Actions** に設定してください。
+`.github/workflows/deploy.yml` が `main`、`master`、または `feature/kisaragi` への push 時にビルドし、ルートの `dist/` を公開します。GitHub リポジトリの **Settings → Pages → Build and deployment → Source** を **GitHub Actions** に設定してください。
