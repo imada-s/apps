@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ページを移動しています</title>
+    <script>
+      const basePath = '/apps';
+      const routePath = window.location.pathname.startsWith(basePath)
+        ? window.location.pathname.slice(basePath.length)
+        : window.location.pathname;
+      const requestedPath = `${routePath}${window.location.search}${window.location.hash}`;
+      window.location.replace(`${basePath}/?p=${encodeURIComponent(requestedPath)}`);
+    </script>
+  </head>
+  <body>
+    <p>ページを移動しています…</p>
+  </body>
+</html>

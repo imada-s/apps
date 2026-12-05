@@ -4,7 +4,7 @@ Vite + React + TypeScript で構成した静的 SPA です。サーバーサイ�
 
 ソースは `apps/src/`（このリポジトリの `src/`）にあります。`components/` には props で表示内容を受け取る共通 UI のみを置き、シナリオなどアプリ固有の要素は `features/` に置きます。
 
-URL は `src/constants/routes.ts`、URL と画面の対応は `src/routes/AppRouter.tsx`、ページ単位のレイアウトは `src/pages/` に配置します。GitHub Pages で直接 URL を開いても 404 にならないよう、`HashRouter` を使い `/#/` 形式で画面を切り替えます。
+URL は `src/constants/routes.ts`、URL と画面の対応は `src/routes/AppRouter.tsx`、ページ単位のレイアウトは `src/pages/` に配置します。`BrowserRouter` で `https://imada-s.github.io/apps/kisaragi-station` 形式の URL を使い、GitHub Pages 用の `public/404.html` で直接アクセス時のパスを復元します。
 
 ## 開発・ビルド
 
