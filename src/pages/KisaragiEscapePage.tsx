@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { ChatScreen } from '../components/ChatScreen';
 import { HomeScreen } from '../components/HomeScreen';
 import { useStoryGame } from '../hooks/useStoryGame';
@@ -6,6 +6,11 @@ import { useStoryGame } from '../hooks/useStoryGame';
 export default function KisaragiEscapePage() {
   const [chatOpen, setChatOpen] = useState(false);
   const game = useStoryGame();
+
+  useEffect(() => {
+    document.title = 'きさらぎ駅からの脱出';
+  }, []);
+
   const achievements = game.endings.map((ending) => {
     const isUnlocked = game.unlockedEndings.includes(ending.id);
     return {
