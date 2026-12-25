@@ -6,7 +6,7 @@ export default defineConfig(({ mode }) => {
 
   return {
     plugins: [react()],
-    // GitHub Pages のプロジェクトページでは /apps/、ローカル開発では / を使います。
+    // 相対パスならプロジェクトページと独自ドメインの両方で配信できます。
     base: env.VITE_BASE_PATH || '/',
   };
 });
