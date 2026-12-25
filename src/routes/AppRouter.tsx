@@ -1,8 +1,11 @@
 import { HashRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { ROUTES } from '../constants/routes';
+import EarthTestPage from '../pages/EarthTestPage';
+import GenkaiFlappyPage from '../features/genkai-flappy/GenkaiFlappyPage';
 import KisaragiEscapePage from '../pages/KisaragiEscapePage';
 import NotFoundPage from '../pages/NotFoundPage';
 import OsbtGame from '../features/osbt/OsbtGame';
+import StardustTowerPage from '../features/stardust-tower/StardustTowerPage';
 
 export default function AppRouter() {
   return (
@@ -11,6 +14,9 @@ export default function AppRouter() {
         <Route path="/" element={<Navigate to={ROUTES.kisaragi} replace />} />
         <Route path={ROUTES.kisaragi} element={<KisaragiEscapePage />} />
         <Route path={ROUTES.osbt} element={<OsbtGame />} />
+        <Route path={ROUTES.earthTest} element={<EarthTestPage />} />
+        <Route path={ROUTES.genkaiFlappy} element={<GenkaiFlappyPage />} />
+        <Route path={ROUTES.stardustTower} element={<StardustTowerPage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Routes>
     </HashRouter>

@@ -1,0 +1,997 @@
+
+    .genkai-flappy-root {
+      --bg-outer: #eef4fa;
+      --ink: #1b2434;
+      --ink-soft: #4e5d75;
+      --panel: #ffffff;
+      --panel-edge: #d8e4f0;
+      --accent-blue: #2596ff;
+      --accent-blue-dark: #1468c7;
+      --accent-mint: #18c58f;
+      --accent-mint-dark: #0f8e66;
+      --accent-coral: #ff5b6e;
+      --accent-coral-dark: #c93347;
+      --accent-gold: #ffb800;
+      --accent-gold-dark: #c88600;
+      --accent-purple: #7c5cff;
+      --accent-purple-dark: #5436c9;
+      --shadow-ink: 0 6px 0 #1b2434;
+    }
+
+    .genkai-flappy-root, .genkai-flappy-root * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      -webkit-user-select: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .genkai-flappy-root {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: var(--bg-outer);
+      background-image:
+        radial-gradient(#d5e2ef 1.5px, transparent 1.5px);
+      background-size: 22px 22px;
+      font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic UI", "BIZ UDPGothic", system-ui, -apple-system, sans-serif;
+      color: var(--ink);
+      touch-action: manipulation;
+    }
+
+    .genkai-flappy-root .app-shell {
+      width: 100%;
+      height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+    }
+
+    .genkai-flappy-root .game-frame {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      max-width: 460px;
+      max-height: 900px;
+      background: #f8fbff;
+      overflow: hidden;
+      touch-action: none;
+    }
+
+    @media (min-width: 520px) and (min-height: 620px) {
+      .genkai-flappy-root .game-frame {
+        height: min(94dvh, 840px);
+        width: calc(min(94dvh, 840px) * 9 / 16);
+        max-width: 460px;
+        border: 3.5px solid var(--ink);
+        border-radius: 30px;
+        box-shadow: 0 14px 0 rgba(27, 36, 52, 0.14), 0 26px 50px rgba(27, 36, 52, 0.14);
+      }
+    }
+
+    .genkai-flappy-root canvas#gameCanvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+    }
+
+    /* HUD & Overlays */
+    .genkai-flappy-root .hud-top {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      padding: calc(14px + env(safe-area-inset-top)) 14px 8px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      pointer-events: none;
+      z-index: 10;
+    }
+
+    .genkai-flappy-root .zone-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      background: #ffffff;
+      border: 2.5px solid var(--ink);
+      border-radius: 999px;
+      box-shadow: 0 3px 0 var(--ink);
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      color: var(--ink);
+      transition: transform 0.15s ease, background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .genkai-flappy-root .zone-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent-mint);
+      border: 1.5px solid var(--ink);
+    }
+
+    .genkai-flappy-root .zone-pill.zone-step .zone-dot { background: var(--accent-blue); }
+    .genkai-flappy-root .zone-pill.zone-overdrive .zone-dot { background: var(--accent-coral); }
+    .genkai-flappy-root .zone-pill.zone-genkai {
+      background: #fff4fa;
+      color: #8a1655;
+      animation: genkaipulsePill 0.9s ease-in-out infinite alternate;
+    }
+    .genkai-flappy-root .zone-pill.zone-genkai .zone-dot { background: #ff2e86; }
+
+    @keyframes genkaipulsePill {
+      from { transform: scale(1); }
+      to { transform: scale(1.05); }
+    }
+
+    .genkai-flappy-root .score-hud {
+      position: absolute;
+      top: calc(12px + env(safe-area-inset-top));
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 9;
+      pointer-events: none;
+      text-align: center;
+      transition: opacity 0.2s ease;
+    }
+
+    .genkai-flappy-root .score-number {
+      font-size: clamp(46px, 12vw, 62px);
+      font-weight: 900;
+      line-height: 1;
+      color: #ffffff;
+      -webkit-text-stroke: 3.5px var(--ink);
+      paint-order: stroke fill;
+      filter: drop-shadow(0 5px 0 var(--ink));
+      letter-spacing: -0.02em;
+      display: inline-block;
+      transition: transform 0.1s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .genkai-flappy-root .score-number.pop {
+      transform: scale(1.26) translateY(-3px);
+    }
+
+    .genkai-flappy-root .icon-btn {
+      pointer-events: auto;
+      appearance: none;
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      border: 2.5px solid var(--ink);
+      background: #ffffff;
+      color: var(--ink);
+      box-shadow: 0 4px 0 var(--ink);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.06s ease, box-shadow 0.06s ease;
+    }
+
+    .genkai-flappy-root .icon-btn:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 var(--ink);
+    }
+
+    .genkai-flappy-root .icon-btn svg {
+      width: 22px;
+      height: 22px;
+      display: block;
+    }
+
+    /* Screens */
+    .genkai-flappy-root .overlay-screen {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 20;
+      transition: opacity 0.18s ease, visibility 0.18s ease;
+    }
+
+    .genkai-flappy-root .overlay-screen.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    /* Title Screen */
+    .genkai-flappy-root .title-screen {
+      justify-content: space-between;
+      padding-top: calc(72px + env(safe-area-inset-top));
+      padding-bottom: calc(78px + env(safe-area-inset-bottom));
+      pointer-events: none;
+    }
+
+    .genkai-flappy-root .title-header {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .genkai-flappy-root .title-kicker {
+      display: inline-block;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: #fff4cc;
+      border: 2.5px solid var(--ink);
+      box-shadow: 0 3px 0 var(--ink);
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      color: var(--ink);
+    }
+
+    .genkai-flappy-root .title-logo {
+      font-size: clamp(40px, 11vw, 52px);
+      font-weight: 900;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+      -webkit-text-stroke: 4px var(--ink);
+      paint-order: stroke fill;
+      filter: drop-shadow(0 6px 0 var(--ink));
+    }
+
+    .genkai-flappy-root .title-logo span.accent {
+      color: #ffdd44;
+    }
+
+    .genkai-flappy-root .title-sub {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--ink-soft);
+      background: rgba(255, 255, 255, 0.88);
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      padding: 4px 12px;
+    }
+
+    .genkai-flappy-root .title-footer {
+      width: 100%;
+      max-width: 300px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      pointer-events: auto;
+    }
+
+    .genkai-flappy-root .best-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 18px;
+      background: #ffffff;
+      border: 2.5px solid var(--ink);
+      border-radius: 999px;
+      box-shadow: 0 4px 0 var(--ink);
+      font-size: 14px;
+      font-weight: 900;
+      color: var(--ink);
+    }
+
+    .genkai-flappy-root .best-chip .crown {
+      font-size: 16px;
+      line-height: 1;
+    }
+
+    .genkai-flappy-root .best-chip strong {
+      font-size: 18px;
+      color: var(--accent-blue-dark);
+    }
+
+    /* RPG Expansion Style Bevel Buttons */
+    .genkai-flappy-root .bevel-btn {
+      width: 100%;
+      appearance: none;
+      border: 3px solid var(--ink);
+      border-radius: 18px;
+      padding: 15px 20px;
+      font-size: 19px;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      color: #ffffff;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      position: relative;
+      text-shadow: 0 2px 0 rgba(27, 36, 52, 0.45);
+      transition: transform 0.06s ease, box-shadow 0.06s ease, filter 0.1s ease;
+    }
+
+    .genkai-flappy-root .bevel-btn::before {
+      content: "";
+      position: absolute;
+      top: 3px;
+      left: 6px;
+      right: 6px;
+      height: 36%;
+      border-radius: 12px;
+      background: linear-gradient(to bottom, rgba(255, 255, 255, 0.42), rgba(255, 255, 255, 0));
+      pointer-events: none;
+    }
+
+    .genkai-flappy-root .bevel-btn-primary {
+      background: linear-gradient(180deg, #3db0ff 0%, #1d8cf8 100%);
+      box-shadow: 0 6px 0 var(--accent-blue-dark), 0 9px 0 var(--ink);
+    }
+    .genkai-flappy-root .bevel-btn-primary:active {
+      transform: translateY(5px);
+      box-shadow: 0 1px 0 var(--accent-blue-dark), 0 4px 0 var(--ink);
+    }
+
+    .genkai-flappy-root .bevel-btn-retry {
+      background: linear-gradient(180deg, #2ee0a5 0%, #13be85 100%);
+      box-shadow: 0 6px 0 var(--accent-mint-dark), 0 9px 0 var(--ink);
+    }
+    .genkai-flappy-root .bevel-btn-retry:active {
+      transform: translateY(5px);
+      box-shadow: 0 1px 0 var(--accent-mint-dark), 0 4px 0 var(--ink);
+    }
+
+    .genkai-flappy-root .bevel-btn-share {
+      background: #1b2434;
+      color: #ffffff;
+      font-size: 15px;
+      padding: 12px 18px;
+      border-radius: 15px;
+      box-shadow: 0 5px 0 #0a0f18;
+      text-shadow: none;
+    }
+    .genkai-flappy-root .bevel-btn-share::before {
+      background: linear-gradient(to bottom, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0));
+    }
+    .genkai-flappy-root .bevel-btn-share:active {
+      transform: translateY(4px);
+      box-shadow: 0 1px 0 #0a0f18;
+    }
+
+    .genkai-flappy-root .tap-hint {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--ink-soft);
+      background: rgba(255, 255, 255, 0.9);
+      border: 1.5px solid #d2dfee;
+      border-radius: 999px;
+      padding: 3px 11px;
+    }
+
+    /* Game Over Panel */
+    .genkai-flappy-root .gameover-screen {
+      background: rgba(244, 248, 253, 0.56);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+    }
+
+    .genkai-flappy-root .result-card {
+      width: 100%;
+      max-width: 320px;
+      background: #ffffff;
+      border: 3.5px solid var(--ink);
+      border-radius: 26px;
+      box-shadow: 0 10px 0 var(--ink);
+      padding: 20px 18px 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      animation: genkaicardPop 0.2s cubic-bezier(0.2, 1.2, 0.35, 1);
+    }
+
+    @keyframes genkaicardPop {
+      0% { transform: scale(0.88) translateY(12px); opacity: 0; }
+      100% { transform: scale(1) translateY(0); opacity: 1; }
+    }
+
+    .genkai-flappy-root .result-title-row {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      position: relative;
+    }
+
+    .genkai-flappy-root .result-heading {
+      font-size: 24px;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      color: var(--ink);
+    }
+
+    .genkai-flappy-root .new-best-badge {
+      position: absolute;
+      right: 0;
+      top: 50%;
+      transform: translateY(-50%) rotate(6deg);
+      background: #ffdd33;
+      color: var(--ink);
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      padding: 3px 9px;
+      font-size: 10px;
+      font-weight: 900;
+      box-shadow: 0 2px 0 var(--ink);
+    }
+
+    .genkai-flappy-root .score-board {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .genkai-flappy-root .score-box {
+      background: #f3f7fc;
+      border: 2.5px solid var(--ink);
+      border-radius: 16px;
+      padding: 10px 8px;
+      text-align: center;
+      box-shadow: inset 0 -3px 0 #dde7f3;
+    }
+
+    .genkai-flappy-root .score-box.highlight {
+      background: #fff8df;
+      box-shadow: inset 0 -3px 0 #f4dfa0;
+    }
+
+    .genkai-flappy-root .score-label {
+      font-size: 10px;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      color: var(--ink-soft);
+      margin-bottom: 2px;
+    }
+
+    .genkai-flappy-root .score-val {
+      font-size: 34px;
+      font-weight: 900;
+      line-height: 1.05;
+      color: var(--ink);
+    }
+
+    .genkai-flappy-root .comment-bubble {
+      width: 100%;
+      background: #f7fafd;
+      border: 2px solid #cbd7e6;
+      border-radius: 14px;
+      padding: 10px 12px;
+      text-align: center;
+      font-size: 13px;
+      font-weight: 800;
+      line-height: 1.45;
+      color: var(--ink);
+    }
+
+    .genkai-flappy-root .death-tag {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 900;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #ffe9ec;
+      color: #b42336;
+      border: 1.5px solid #f4a4b0;
+      margin-bottom: 5px;
+    }
+
+    .genkai-flappy-root .result-actions {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      margin-top: 2px;
+    }
+
+    /* Toast */
+    .genkai-flappy-root .toast {
+      position: absolute;
+      bottom: calc(22px + env(safe-area-inset-bottom));
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: var(--ink);
+      color: #ffffff;
+      border-radius: 999px;
+      padding: 9px 18px;
+      font-size: 13px;
+      font-weight: 800;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 40;
+      white-space: nowrap;
+      box-shadow: 0 6px 16px rgba(27, 36, 52, 0.25);
+      transition: opacity 0.18s ease, transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .genkai-flappy-root .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Points & Gacha UI */
+    .genkai-flappy-root .title-stats-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .genkai-flappy-root .pt-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      background: #fff9e6;
+      border: 2.5px solid var(--ink);
+      border-radius: 999px;
+      box-shadow: 0 4px 0 var(--ink);
+      font-size: 13px;
+      font-weight: 900;
+      color: var(--ink);
+    }
+
+    .genkai-flappy-root .pt-chip strong {
+      font-size: 17px;
+      color: #c26d00;
+    }
+
+    .genkai-flappy-root .bevel-btn-gacha {
+      background: linear-gradient(180deg, #ffca3a 0%, #f59e0b 100%);
+      color: #1b2434;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.55);
+      font-size: 16px;
+      padding: 12px 18px;
+      border-radius: 16px;
+      box-shadow: 0 5px 0 var(--accent-gold-dark), 0 8px 0 var(--ink);
+    }
+    .genkai-flappy-root .bevel-btn-gacha:active {
+      transform: translateY(4px);
+      box-shadow: 0 1px 0 var(--accent-gold-dark), 0 4px 0 var(--ink);
+    }
+
+    .genkai-flappy-root .bevel-btn-purple {
+      background: linear-gradient(180deg, #9878ff 0%, #714bff 100%);
+      color: #ffffff;
+      font-size: 15px;
+      padding: 12px 14px;
+      border-radius: 15px;
+      box-shadow: 0 5px 0 var(--accent-purple-dark), 0 8px 0 var(--ink);
+    }
+    .genkai-flappy-root .bevel-btn-purple:active {
+      transform: translateY(4px);
+      box-shadow: 0 1px 0 var(--accent-purple-dark), 0 4px 0 var(--ink);
+    }
+
+    .genkai-flappy-root .bevel-btn:disabled {
+      filter: grayscale(0.75) opacity(0.62);
+      cursor: not-allowed;
+      transform: none !important;
+    }
+
+    .genkai-flappy-root .go-pt-bar {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 7px 12px;
+      background: #fff9e6;
+      border: 2px solid var(--ink);
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 900;
+      color: var(--ink);
+    }
+    .genkai-flappy-root .go-pt-gain {
+      color: #c26d00;
+      font-size: 13px;
+    }
+
+    .genkai-flappy-root .result-sub-actions {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .genkai-flappy-root .result-sub-actions .bevel-btn {
+      font-size: 13px;
+      padding: 11px 8px;
+      border-radius: 14px;
+    }
+
+    /* Gacha Modal */
+    .genkai-flappy-root .gacha-modal {
+      position: absolute;
+      inset: 0;
+      z-index: 30;
+      background: rgba(240, 246, 252, 0.78);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      transition: opacity 0.18s ease, visibility 0.18s ease;
+    }
+    .genkai-flappy-root .gacha-modal.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      display: flex !important;
+    }
+
+    .genkai-flappy-root .gacha-panel {
+      width: 100%;
+      max-width: 390px;
+      max-height: 92%;
+      background: #ffffff;
+      border: 3.5px solid var(--ink);
+      border-radius: 26px;
+      box-shadow: 0 10px 0 var(--ink);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      animation: genkaicardPop 0.2s cubic-bezier(0.2, 1.2, 0.35, 1);
+    }
+
+    .genkai-flappy-root .gacha-header {
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      border-bottom: 2.5px solid var(--ink);
+      background: #f5f9ff;
+    }
+
+    .genkai-flappy-root .gacha-pt-display {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: #fff9e6;
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 13px;
+      font-weight: 900;
+    }
+    .genkai-flappy-root .gacha-pt-display strong {
+      color: #c26d00;
+      font-size: 16px;
+    }
+
+    .genkai-flappy-root .gacha-title {
+      font-size: 16px;
+      font-weight: 900;
+      letter-spacing: 0.03em;
+    }
+
+    .genkai-flappy-root .close-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      border: 2.5px solid var(--ink);
+      background: #ffffff;
+      box-shadow: 0 3px 0 var(--ink);
+      font-size: 18px;
+      font-weight: 900;
+      line-height: 1;
+      color: var(--ink);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .genkai-flappy-root .close-btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 var(--ink);
+    }
+
+    .genkai-flappy-root .gacha-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      padding: 10px 14px 8px;
+      background: #ffffff;
+    }
+
+    .genkai-flappy-root .tab-btn {
+      appearance: none;
+      border: 2.5px solid var(--ink);
+      border-radius: 13px;
+      padding: 8px 6px;
+      font-size: 13px;
+      font-weight: 900;
+      background: #f0f5fb;
+      color: var(--ink-soft);
+      cursor: pointer;
+      box-shadow: 0 3px 0 var(--ink);
+      transition: transform 0.06s ease, background-color 0.12s ease;
+    }
+    .genkai-flappy-root .tab-btn.active {
+      background: #2596ff;
+      color: #ffffff;
+    }
+    .genkai-flappy-root .tab-btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 var(--ink);
+    }
+
+    .genkai-flappy-root .gacha-body {
+      padding: 8px 14px 16px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      flex: 1;
+    }
+
+    .genkai-flappy-root .gacha-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .genkai-flappy-root .capsule-box {
+      width: 100%;
+      min-height: 196px;
+      background:
+        radial-gradient(circle at 50% 45%, #fffef5 0%, #eef6ff 68%, #e4effb 100%);
+      border: 2.5px solid var(--ink);
+      border-radius: 20px;
+      padding: 14px 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .genkai-flappy-root .capsule-orb {
+      width: 92px;
+      height: 92px;
+      border-radius: 50%;
+      border: 3.5px solid var(--ink);
+      background: linear-gradient(180deg, #ffdd44 0% 50%, #ffffff 50% 100%);
+      box-shadow: 0 8px 0 rgba(27, 36, 52, 0.15);
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      font-weight: 900;
+    }
+    .genkai-flappy-root .capsule-orb::after {
+      content: "";
+      position: absolute;
+      left: -2px;
+      right: -2px;
+      top: 50%;
+      height: 4px;
+      transform: translateY(-50%);
+      background: var(--ink);
+    }
+    .genkai-flappy-root .capsule-orb.shaking {
+      animation: genkaiOrbShake 0.48s ease-in-out;
+    }
+    @keyframes genkaiOrbShake {
+      0%, 100% { transform: rotate(0deg) scale(1); }
+      20% { transform: rotate(-16deg) scale(1.06); }
+      40% { transform: rotate(16deg) scale(1.1); }
+      60% { transform: rotate(-12deg) scale(1.12); }
+      80% { transform: rotate(10deg) scale(1.16); }
+    }
+
+    .genkai-flappy-root .rate-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 5px;
+      font-size: 10px;
+      font-weight: 900;
+    }
+    .genkai-flappy-root .rate-pill {
+      padding: 2px 7px;
+      border-radius: 999px;
+      border: 1.5px solid var(--ink);
+      background: #ffffff;
+    }
+    .genkai-flappy-root .rate-pill.r-R { background: #e6f4ff; color: #0f62b3; }
+    .genkai-flappy-root .rate-pill.r-SR { background: #f3e8ff; color: #6d28d9; }
+    .genkai-flappy-root .rate-pill.r-UR { background: #fff4cc; color: #a15c00; }
+
+    .genkai-flappy-root .pull-buttons {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .genkai-flappy-root .pull-btn-sub {
+      display: block;
+      font-size: 11px;
+      font-weight: 900;
+      opacity: 0.92;
+      margin-top: 2px;
+    }
+    .genkai-flappy-root .pull-buttons .bevel-btn {
+      flex-direction: column;
+      gap: 1px;
+      padding: 11px 8px;
+      line-height: 1.15;
+    }
+
+    /* Pull Results Grid */
+    .genkai-flappy-root .result-grid {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .genkai-flappy-root .result-grid.single {
+      grid-template-columns: 1fr;
+      max-width: 180px;
+    }
+
+    .genkai-flappy-root .pull-card {
+      background: #ffffff;
+      border: 2.5px solid var(--ink);
+      border-radius: 15px;
+      padding: 7px 5px 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      position: relative;
+      box-shadow: 0 4px 0 var(--ink);
+      animation: genkaicardPop 0.25s cubic-bezier(0.2, 1.3, 0.35, 1) backwards;
+    }
+    .genkai-flappy-root .pull-card.rar-R { background: #f0f8ff; border-color: #1468c7; }
+    .genkai-flappy-root .pull-card.rar-SR { background: #f7f0ff; border-color: #6d28d9; }
+    .genkai-flappy-root .pull-card.rar-UR {
+      background: linear-gradient(160deg, #fffbe0 0%, #ffe680 100%);
+      border-color: #b45309;
+      box-shadow: 0 4px 0 #b45309;
+    }
+
+    .genkai-flappy-root .card-badge {
+      position: absolute;
+      top: -7px;
+      right: -5px;
+      font-size: 9px;
+      font-weight: 900;
+      padding: 2px 6px;
+      border-radius: 999px;
+      border: 1.5px solid var(--ink);
+      background: #ff5b6e;
+      color: #ffffff;
+    }
+    .genkai-flappy-root .card-badge.dup {
+      background: #e8eef5;
+      color: var(--ink-soft);
+    }
+
+    .genkai-flappy-root .rar-tag {
+      font-size: 9px;
+      font-weight: 900;
+      padding: 1px 6px;
+      border-radius: 999px;
+      border: 1.5px solid var(--ink);
+      background: #ffffff;
+    }
+    .genkai-flappy-root .rar-tag.rar-N { background: #f1f5f9; color: #334155; }
+    .genkai-flappy-root .rar-tag.rar-R { background: #dbeafe; color: #1d4ed8; }
+    .genkai-flappy-root .rar-tag.rar-SR { background: #ede9fe; color: #6d28d9; }
+    .genkai-flappy-root .rar-tag.rar-UR { background: #fef08a; color: #854d0e; }
+
+    .genkai-flappy-root .skin-name {
+      font-size: 11px;
+      font-weight: 900;
+      text-align: center;
+      line-height: 1.15;
+    }
+
+    /* Collection Grid */
+    .genkai-flappy-root .coll-summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 900;
+      color: var(--ink-soft);
+      margin-bottom: 8px;
+      padding: 0 2px;
+    }
+
+    .genkai-flappy-root .skin-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 9px;
+    }
+
+    .genkai-flappy-root .skin-slot {
+      appearance: none;
+      background: #ffffff;
+      border: 2.5px solid var(--ink);
+      border-radius: 15px;
+      padding: 7px 4px 7px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      cursor: pointer;
+      position: relative;
+      box-shadow: 0 3px 0 var(--ink);
+      color: var(--ink);
+      transition: transform 0.06s ease;
+    }
+    .genkai-flappy-root .skin-slot:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 var(--ink);
+    }
+    .genkai-flappy-root .skin-slot.locked {
+      background: #eef3f8;
+      border-color: #94a3b8;
+      box-shadow: 0 2px 0 #94a3b8;
+      cursor: default;
+      opacity: 0.72;
+    }
+    .genkai-flappy-root .skin-slot.equipped {
+      background: #effcf6;
+      border-color: #0f8e66;
+      box-shadow: 0 0 0 2px #18c58f, 0 3px 0 #0f8e66;
+    }
+    .genkai-flappy-root .skin-count {
+      position: absolute;
+      top: 4px;
+      left: 5px;
+      font-size: 9px;
+      font-weight: 900;
+      color: var(--ink-soft);
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid #cbd5e1;
+      border-radius: 999px;
+      padding: 0 5px;
+      line-height: 1.4;
+    }
+    .genkai-flappy-root .skin-eq-badge {
+      position: absolute;
+      top: -7px;
+      right: -4px;
+      font-size: 8.5px;
+      font-weight: 900;
+      color: #ffffff;
+      background: #0f8e66;
+      border: 1.5px solid var(--ink);
+      border-radius: 999px;
+      padding: 1px 5px;
+    }
+    .genkai-flappy-root .skin-mini-canvas {
+      width: 54px;
+      height: 44px;
+      display: block;
+    }
+
+    /* Helper visibility */
+    .genkai-flappy-root .hidden {
+      display: none !important;
+    }
+    .genkai-flappy-root .overlay-screen.hidden {
+      display: flex !important;
+    }
+  

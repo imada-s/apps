@@ -1,0 +1,726 @@
+
+    .earth-test-root {
+      --bg: #f8fafc;
+      --bg-grid: rgba(15, 23, 42, 0.038);
+      --panel: rgba(255, 255, 255, 0.92);
+      --panel-solid: #ffffff;
+      --panel-soft: #f1f5f9;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --text-sub: #334155;
+      --muted: #64748b;
+      --accent: #0284c7;
+      --accent-dark: #0369a1;
+      --accent-soft: #e0f2fe;
+      --danger: #e11d48;
+      --danger-dark: #be123c;
+      --gold: #d97706;
+      --gold-soft: #fef3c7;
+      --green: #16a34a;
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 18px 42px rgba(15, 23, 42, 0.12);
+    }
+    .earth-test-root * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    .earth-test-root {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at 50% 0%, #e0f2fe 0%, #e2e8f0 55%, #cbd5e1 100%);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Segoe UI", sans-serif;
+      overflow: hidden;
+      touch-action: none;
+      -webkit-font-smoothing: antialiased;
+    }
+    .earth-test-root {
+      width: 100%;
+      max-width: 440px;
+      height: 100dvh;
+      margin: 0 auto;
+      background-color: var(--bg);
+      background-image:
+        linear-gradient(var(--bg-grid) 1px, transparent 1px),
+        linear-gradient(90deg, var(--bg-grid) 1px, transparent 1px),
+        radial-gradient(circle at 50% -10%, rgba(14, 165, 233, 0.12) 0%, transparent 55%);
+      background-size: 24px 24px, 24px 24px, 100% 100%;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      border-left: 1px solid rgba(255, 255, 255, 0.8);
+      border-right: 1px solid rgba(255, 255, 255, 0.8);
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+    }
+    .earth-test-root .screen {
+      position: absolute;
+      inset: 0;
+      display: none;
+      flex-direction: column;
+      padding: 18px 20px;
+      overflow-y: auto;
+      touch-action: pan-y;
+    }
+    .earth-test-root .screen.active {
+      display: flex;
+      animation: earthScreenFade 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes earthScreenFade {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes earthFloatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
+    @keyframes earthSpinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes earthPulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.85); }
+    }
+
+    /* Practice & Game Screen Layouts */
+    .earth-test-root #practice-screen {
+      overflow: hidden;
+      padding-bottom: 0;
+    }
+    .earth-test-root #game-screen {
+      padding: 0;
+      overflow: hidden;
+      touch-action: none;
+      background: #ffffff;
+    }
+
+    /* Top Bar */
+    .earth-test-root .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      flex-shrink: 0;
+      min-height: 36px;
+    }
+    .earth-test-root .brand-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+    .earth-test-root .brand-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--accent);
+      animation: earthPulseDot 2s ease-in-out infinite;
+    }
+    .earth-test-root .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: var(--panel);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid var(--border-strong);
+      color: var(--text-sub);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.1s ease, background 0.15s ease;
+    }
+    .earth-test-root .icon-btn:active { transform: scale(0.95); }
+    .earth-test-root .icon-btn svg { width: 15px; height: 15px; display: block; }
+    .earth-test-root .icon-btn.round { padding: 6px; width: 32px; height: 32px; }
+
+    /* Title Screen Hero */
+    .earth-test-root .title-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding-bottom: 8px;
+    }
+    .earth-test-root .hero-emblem {
+      position: relative;
+      width: 116px;
+      height: 116px;
+      margin: 0 auto 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .earth-test-root .hero-orbit {
+      position: absolute;
+      inset: 0;
+      animation: earthSpinSlow 24s linear infinite;
+      opacity: 0.55;
+    }
+    .earth-test-root .hero-ufo-wrap {
+      position: relative;
+      z-index: 2;
+      width: 76px;
+      height: 76px;
+      border-radius: 24px;
+      background: linear-gradient(145deg, #ffffff 0%, #e0f2fe 100%);
+      border: 1.5px solid rgba(2, 132, 199, 0.28);
+      box-shadow: 0 12px 28px rgba(2, 132, 199, 0.16), inset 0 2px 0 #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: earthFloatSlow 3.6s ease-in-out infinite;
+    }
+    .earth-test-root .title-hero {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    .earth-test-root .pill-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--gold-soft);
+      border: 1px solid rgba(217, 119, 6, 0.4);
+      color: #92400e;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      margin-bottom: 12px;
+    }
+    .earth-test-root h1 {
+      margin: 0;
+      font-size: 32px;
+      line-height: 1.18;
+      font-weight: 900;
+      letter-spacing: 0.02em;
+      color: var(--text);
+    }
+    .earth-test-root .title-en {
+      margin: 6px 0 0;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--accent);
+      letter-spacing: 0.28em;
+      text-indent: 0.28em;
+    }
+    .earth-test-root .subtitle {
+      margin: 10px auto 0;
+      max-width: 300px;
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    /* Stats Bar */
+    .earth-test-root .stats-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .earth-test-root .stat-box {
+      background: var(--panel);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px 10px;
+      text-align: center;
+      box-shadow: var(--shadow-sm), inset 0 1px 0 #ffffff;
+    }
+    .earth-test-root .stat-label {
+      font-size: 10.5px;
+      color: var(--muted);
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .earth-test-root .stat-val {
+      font-size: 22px;
+      font-weight: 900;
+      color: var(--text);
+      margin-top: 2px;
+      font-variant-numeric: tabular-nums;
+    }
+    .earth-test-root .stat-val span {
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    /* Tactile Ceramic / Glass Buttons */
+    .earth-test-root .btn {
+      width: 100%;
+      border: none;
+      border-radius: 14px;
+      padding: 15px 18px;
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.09s ease, box-shadow 0.12s ease, filter 0.12s ease;
+    }
+    .earth-test-root .btn svg { width: 18px; height: 18px; flex-shrink: 0; }
+    .earth-test-root .btn:active {
+      transform: translateY(2px) scale(0.985);
+    }
+    .earth-test-root .btn-primary {
+      background: linear-gradient(180deg, #0f172a 0%, #1e293b 100%);
+      color: #ffffff;
+      box-shadow: 0 4px 0 #020617, 0 10px 22px rgba(15, 23, 42, 0.22), inset 0 1px 0 rgba(255,255,255,0.18);
+      margin-bottom: 12px;
+    }
+    .earth-test-root .btn-primary:active {
+      box-shadow: 0 1px 0 #020617, 0 4px 10px rgba(15, 23, 42, 0.18);
+    }
+    .earth-test-root .btn-accent {
+      background: linear-gradient(180deg, #0ea5e9 0%, #0284c7 100%);
+      color: #ffffff;
+      box-shadow: 0 4px 0 #0369a1, 0 10px 20px rgba(2, 132, 199, 0.24), inset 0 1px 0 rgba(255,255,255,0.3);
+      margin-bottom: 12px;
+    }
+    .earth-test-root .btn-accent:active {
+      box-shadow: 0 1px 0 #0369a1;
+    }
+    .earth-test-root .btn-secondary {
+      background: #ffffff;
+      color: var(--text);
+      border: 1.5px solid var(--border-strong);
+      box-shadow: 0 3px 0 #e2e8f0, var(--shadow-sm);
+      margin-bottom: 12px;
+    }
+    .earth-test-root .btn-secondary:active {
+      box-shadow: 0 1px 0 #e2e8f0;
+    }
+    .earth-test-root .btn-danger {
+      background: linear-gradient(180deg, #f43f5e 0%, #e11d48 100%);
+      color: #ffffff;
+      box-shadow: 0 4px 0 #9f1239, 0 10px 20px rgba(225, 29, 72, 0.24), inset 0 1px 0 rgba(255,255,255,0.22);
+    }
+    .earth-test-root .btn-danger:active {
+      box-shadow: 0 1px 0 #9f1239;
+    }
+    .earth-test-root .btn-sm {
+      padding: 7px 12px;
+      font-size: 12.5px;
+      border-radius: 10px;
+      width: auto;
+      margin-bottom: 0;
+    }
+
+    /* Info Note Card */
+    .earth-test-root .rule-note {
+      background: var(--panel);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 11.5px;
+      color: var(--muted);
+      line-height: 1.7;
+      box-shadow: var(--shadow-sm);
+    }
+    .earth-test-root .rule-note-head {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 800;
+      color: var(--text-sub);
+      margin-bottom: 4px;
+      font-size: 11.5px;
+    }
+    .earth-test-root .rule-note-list {
+      display: grid;
+      gap: 2px;
+    }
+    .earth-test-root .rule-note-list span strong { color: var(--danger); }
+
+    /* Intro Transmission Card */
+    .earth-test-root .transmission-card {
+      background: #ffffff;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 20px;
+      padding: 18px;
+      box-shadow: var(--shadow-md), inset 0 1px 0 #ffffff;
+      margin-bottom: 18px;
+      text-align: left;
+    }
+    .earth-test-root .trans-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 12px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .earth-test-root .alien-avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: linear-gradient(145deg, #e0f2fe 0%, #bae6fd 100%);
+      border: 1.5px solid rgba(2, 132, 199, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .earth-test-root .trans-meta { flex: 1; min-width: 0; }
+    .earth-test-root .trans-role { font-size: 10.5px; font-weight: 800; color: var(--accent); letter-spacing: 0.08em; text-transform: uppercase; }
+    .earth-test-root .trans-name { font-size: 15px; font-weight: 900; color: var(--text); margin-top: 1px; }
+    .earth-test-root .live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: var(--danger);
+      background: #fff1f2;
+      border: 1px solid #fecdd3;
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+    .earth-test-root .live-pill::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--danger);
+      animation: earthPulseDot 1.4s infinite;
+    }
+    .earth-test-root .trans-body {
+      font-size: 13.5px;
+      line-height: 1.72;
+      color: var(--text-sub);
+    }
+    .earth-test-root .trans-body p { margin: 0 0 10px; }
+    .earth-test-root .trans-body p:last-child { margin-bottom: 0; }
+    .earth-test-root .trans-alert {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: #fff1f2;
+      border: 1px solid #fecdd3;
+      color: #be123c;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    /* Practice Screen */
+    .earth-test-root .cat-tabs {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 10px;
+      margin-bottom: 4px;
+      flex-shrink: 0;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .earth-test-root .cat-tabs::-webkit-scrollbar { display: none; }
+    .earth-test-root .cat-tab {
+      flex: 0 0 auto;
+      padding: 7px 13px;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 1px solid var(--border-strong);
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .earth-test-root .cat-tab.active {
+      background: var(--text);
+      color: #ffffff;
+      border-color: var(--text);
+      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.15);
+    }
+    .earth-test-root .game-list {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      padding: 4px 0 24px;
+    }
+    .earth-test-root .game-item {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      flex-shrink: 0;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.08s ease, border-color 0.15s ease;
+    }
+    .earth-test-root .game-item:active { transform: scale(0.985); border-color: var(--accent); background: #f8fafc; }
+    .earth-test-root .game-num {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: var(--panel-soft);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 900;
+      color: var(--text-sub);
+      flex-shrink: 0;
+      font-variant-numeric: tabular-nums;
+    }
+    .earth-test-root .game-item-main { flex: 1; min-width: 0; }
+    .earth-test-root .game-item-title { font-size: 13.5px; font-weight: 800; color: var(--text); }
+    .earth-test-root .game-item-sub { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+    .earth-test-root .game-play-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .earth-test-root .game-play-icon svg { width: 13px; height: 13px; }
+
+    /* In-Game HUD */
+    .earth-test-root #hud {
+      padding: 10px 14px 9px;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+    .earth-test-root .hud-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 800;
+      margin-bottom: 7px;
+      gap: 8px;
+    }
+    .earth-test-root .stage-pill {
+      background: var(--text);
+      color: #ffffff;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+    .earth-test-root .step-dots {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+    .earth-test-root .step-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      transition: all 0.2s ease;
+    }
+    .earth-test-root .step-dot.done { background: var(--green); }
+    .earth-test-root .step-dot.current { background: var(--accent); width: 16px; }
+    .earth-test-root .hud-title-text {
+      color: var(--muted);
+      font-size: 11.5px;
+      font-weight: 700;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      flex: 1;
+      text-align: center;
+    }
+    .earth-test-root .timer-track {
+      width: 100%;
+      height: 7px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .earth-test-root .timer-track.hidden { visibility: hidden; }
+    .earth-test-root .timer-fill {
+      height: 100%;
+      width: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #0284c7, #10b981);
+      transition: background 0.2s;
+    }
+    .earth-test-root .instruction-banner {
+      text-align: center;
+      padding: 9px 14px;
+      background: var(--panel-soft);
+      border-bottom: 1.5px solid var(--border);
+      font-size: 18px;
+      font-weight: 900;
+      letter-spacing: 0.03em;
+      color: var(--text);
+      flex-shrink: 0;
+    }
+    .earth-test-root #canvas-wrap {
+      flex: 1;
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+      touch-action: none;
+      background: #ffffff;
+    }
+    .earth-test-root canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+    }
+
+    /* Overlay & Certificate */
+    .earth-test-root .overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(248, 250, 252, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
+      z-index: 20;
+    }
+    .earth-test-root .overlay.active {
+      display: flex;
+      animation: earthScreenFade 0.2s ease-out;
+    }
+    .earth-test-root .ov-badge-wrap {
+      width: 68px;
+      height: 68px;
+      border-radius: 22px;
+      background: #ffffff;
+      border: 1.5px solid var(--border-strong);
+      box-shadow: var(--shadow-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 34px;
+      margin-bottom: 12px;
+    }
+    .earth-test-root .overlay-title {
+      font-size: 24px;
+      font-weight: 900;
+      margin: 0 0 8px;
+      color: var(--text);
+      letter-spacing: 0.02em;
+    }
+    .earth-test-root .overlay-desc {
+      max-width: 310px;
+      font-size: 13px;
+      color: var(--muted);
+      margin: 0 0 20px;
+      line-height: 1.6;
+    }
+    .earth-test-root .cert-card {
+      width: 100%;
+      max-width: 340px;
+      background: linear-gradient(160deg, #fffef8 0%, #fef9c3 60%, #fde68a 100%);
+      border: 2px solid #d97706;
+      border-radius: 20px;
+      padding: 18px 16px;
+      margin-bottom: 16px;
+      box-shadow: 0 6px 0 #b45309, var(--shadow-lg), inset 0 2px 0 rgba(255,255,255,0.9);
+      text-align: center;
+      position: relative;
+    }
+    .earth-test-root .cert-kicker {
+      font-size: 10px;
+      font-weight: 900;
+      letter-spacing: 0.22em;
+      color: #b45309;
+      margin-bottom: 4px;
+    }
+    .earth-test-root .cert-title {
+      font-size: 17px;
+      font-weight: 900;
+      color: #78350f;
+      border-bottom: 1.5px dashed rgba(180, 83, 9, 0.45);
+      padding-bottom: 8px;
+      margin-bottom: 10px;
+    }
+    .earth-test-root .cert-rewards {
+      text-align: left;
+      font-size: 12px;
+      font-weight: 700;
+      color: #451a03;
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid rgba(217, 119, 6, 0.35);
+      border-radius: 12px;
+      padding: 10px 12px;
+      line-height: 1.8;
+      margin-bottom: 10px;
+    }
+    .earth-test-root .cert-punchline {
+      font-size: 12px;
+      color: var(--text-sub);
+      background: #ffffff;
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 10px 12px;
+      line-height: 1.55;
+      text-align: left;
+    }
+    .earth-test-root .toast {
+      position: fixed;
+      bottom: 28px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0f172a;
+      color: #ffffff;
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      box-shadow: var(--shadow-md);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s, transform 0.2s;
+      z-index: 50;
+    }
+    .earth-test-root .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(-4px);
+    }
+  
