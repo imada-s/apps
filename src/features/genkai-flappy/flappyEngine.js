@@ -3,12 +3,12 @@ import { openXPost } from '../../utils/xShare';
 export function createFlappyEngine(gameFrame, canvas, onStateChange) {
   const publish = (update) => onStateChange(update);
 // Logical portrait coordinates (9:16)
-      const WORLD_W = 360;
+      let WORLD_W = 360;
       const WORLD_H = 640;
       const GROUND_H = 62;
       const GROUND_Y = WORLD_H - GROUND_H;
       const CEIL_Y = 14;
-      const BIRD_X = 96;
+      const BIRD_X_RATIO = 96 / 360;
       const BIRD_VISUAL_R = 16;
       const BIRD_HIT_R = 10.5; // Fair smaller hitbox
 
@@ -82,7 +82,7 @@ export function createFlappyEngine(gameFrame, canvas, onStateChange) {
       let offsetY = 0;
 
       let bird = {
-        x: BIRD_X,
+        x: WORLD_W * BIRD_X_RATIO,
         y: WORLD_H * 0.44,
         vy: 0,
         rot: 0,
@@ -455,10 +455,10 @@ export function createFlappyEngine(gameFrame, canvas, onStateChange) {
 
       function buildShareText() {
         const cfg = getPhaseConfig(score);
-        let rankTag = "🐣 慣らし";
-        if (score >= 30) rankTag = "🔥 限界領域到達";
-        else if (score >= 15) rankTag = "⚡ OVERDRIVE";
-        else if (score >= 5) rankTag = "🚀 STEP UP";
+        let rankTag = "慣らし";
+        if (score >= 30) rankTag = "限界領域到達";
+        else if (score >= 15) rankTag = "OVERDRIVE";
+        else if (score >= 5) rankTag = "STEP UP";
 
         const [tag] = getDeathCopy(deathReason, score);
         const eqSkin = getSkinById(gachaData.equipped);
@@ -475,6 +475,16 @@ export function createFlappyEngine(gameFrame, canvas, onStateChange) {
         viewW = Math.max(1, rect.width); viewH = Math.max(1, rect.height);
         dpr = Math.min(window.devicePixelRatio || 1, 3);
         canvas.width = Math.round(viewW * dpr); canvas.height = Math.round(viewH * dpr);
+        const previousWorldW = WORLD_W;
+        // Expand the logical playfield on wide screens; keep its portrait width on tall phones.
+        WORLD_W = Math.max(360, viewW * WORLD_H / viewH);
+        const widthScale = WORLD_W / previousWorldW;
+        if (widthScale !== 1) {
+          bird.x *= widthScale;
+          [clouds, pipes, particles, floatTexts, speedLines].forEach((items) => {
+            for (let i = 0; i < items.length; i++) items[i].x *= widthScale;
+          });
+        }
         const scaleX = viewW / WORLD_W, scaleY = viewH / WORLD_H;
         worldScale = Math.min(scaleX, scaleY);
         offsetX = (viewW - WORLD_W * worldScale) * 0.5;
@@ -610,7 +620,7 @@ export function createFlappyEngine(gameFrame, canvas, onStateChange) {
         boostTimer = 0; flashAlpha = 0; bannerTimer = 0;
         prevGapY = WORLD_H * 0.44; spawnAccumulator = 0; nextSpawnDist = 210;
         firstPipeGuide = true; deathReason = "pipe";
-        bird.x = BIRD_X; bird.y = WORLD_H * 0.44; bird.vy = 0; bird.rot = 0;
+        bird.x = WORLD_W * BIRD_X_RATIO; bird.y = WORLD_H * 0.44; bird.vy = 0; bird.rot = 0;
         bird.wingPhase = 0; bird.flapTimer = 0; bird.expr = "normal";
         publish({ score: 0, scorePop: false, isNewBest: false, gameOver: null });
         updateZoneHUD(false);
@@ -618,6 +628,10 @@ export function createFlappyEngine(gameFrame, canvas, onStateChange) {
       function startGame() {
         ensureAudio(); resetWorld(); state = "playing"; publish({ screen: state });
         spawnPipe(); pipes[0].x = WORLD_W + 40; spawnAccumulator = 0; doFlap();
+      }
+      function returnToTitle() {
+        state = "title"; gachaOpen = false; resetWorld();
+        publish({ screen: state, gachaOpen: false });
       }
 
       function doFlap() {
@@ -892,6 +906,10 @@ export function createFlappyEngine(gameFrame, canvas, onStateChange) {
 
       function drawBackground() {
         const cfg = getPhaseConfig(score);
+        const visibleLeft = -offsetX / worldScale;
+        const visibleRight = (viewW - offsetX) / worldScale;
+        const visibleTop = -offsetY / worldScale;
+        const visibleBottom = (viewH - offsetY) / worldScale;
         const sky = ctx.createLinearGradient(0, 0, 0, GROUND_Y);
         if (cfg.key === "genkai") {
           sky.addColorStop(0, "#fdf6ff");
@@ -907,7 +925,7 @@ export function createFlappyEngine(gameFrame, canvas, onStateChange) {
           sky.addColorStop(1, "#ffffff");
         }
         ctx.fillStyle = sky;
-        ctx.fillRect(0, 0, WORLD_W, GROUND_Y);
+        ctx.fillRect(visibleLeft, visibleTop, visibleRight - visibleLeft, visibleBottom - visibleTop);
 
         // Subtle clean graph grid (SNS crisp editorial feel)
         ctx.strokeStyle = cfg.key === "genkai" ? "rgba(139, 92, 246, 0.08)" : "rgba(37, 150, 255, 0.06)";
@@ -915,13 +933,15 @@ export function createFlappyEngine(gameFrame, canvas, onStateChange) {
         const gridStep = 36;
         const gxOff = (groundScroll * 0.45) % gridStep;
         ctx.beginPath();
-        for (let x = -gxOff; x <= WORLD_W; x += gridStep) {
-          ctx.moveTo(x, 0);
-          ctx.lineTo(x, GROUND_Y);
+        const gridStartX = Math.floor((visibleLeft + gxOff) / gridStep) * gridStep - gxOff;
+        for (let x = gridStartX; x <= visibleRight; x += gridStep) {
+          ctx.moveTo(x, visibleTop);
+          ctx.lineTo(x, visibleBottom);
         }
-        for (let y = 0; y <= GROUND_Y; y += gridStep) {
-          ctx.moveTo(0, y);
-          ctx.lineTo(WORLD_W, y);
+        const gridStartY = Math.floor(visibleTop / gridStep) * gridStep;
+        for (let y = gridStartY; y <= visibleBottom; y += gridStep) {
+          ctx.moveTo(visibleLeft, y);
+          ctx.lineTo(visibleRight, y);
         }
         ctx.stroke();
 
@@ -1670,6 +1690,7 @@ export function createFlappyEngine(gameFrame, canvas, onStateChange) {
 
       return {
         initialize: initialize, resizeCanvas: resizeCanvas, startGame: startGame,
+        returnToTitle: returnToTitle,
         flap: doFlap, handlePointerDown: pointerDown, handleKeyDown: handleKeyDown,
         toggleMute: toggleMute, openGacha: openGachaModal, closeGacha: closeGachaModal,
         setGachaTab: switchGachaTab, pull: performPull, equipSkin: equipSkin,

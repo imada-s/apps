@@ -159,23 +159,21 @@ export function createTowerEngine(stageWrap, canvas, onStateChange) {
     addPlat(1, 162, 378, 48, 15);
     addPlat(1, 246, 364, 46, 15);  // flat tap-tap R!
     addPlat(1, 158, 266, 46, 15);
-    addPlat(1, 66, 164, 48, 15);   // L -> L!
+    addPlat(1, 132, 164, 48, 15);  // Keep the entry ledge's straight-up lane clear.
     addPlat(1, 150, 62, 50, 15);
     addDecor(1, 78, 522, 'lantern');
     addDecor(1, 175, 28, 'rune');
 
-    // --- ROOM 2: 雲海の狭間 (3-stone flat tap-tap bridge! R -> R -> L -> R -> L -> L -> R) ---
+    // --- ROOM 2: 雲海の狭間 (wide transition ledge + clear straight-up lane) ---
     addWallLR(2, 12, 12);
-    addPlat(2, 62, 556, 48, 15);
-    addPlat(2, 138, 548, 42, 14);  // tap-tap R!
-    addPlat(2, 210, 540, 42, 14);  // tap-tap R! (R -> R!)
+    addPlat(2, 52, 556, 256, 18);
     addPlat(2, 130, 444, 44, 15);
     addPlat(2, 220, 342, 44, 15);
-    addPlat(2, 124, 240, 44, 15);
+    addPlat(2, 80, 240, 44, 15);
     addPlat(2, 46, 146, 46, 15);   // L -> L!
-    addPlat(2, 138, 58, 48, 15);
+    addPlat(2, 90, 58, 48, 15);
     addDecor(2, 180, 385, 'rune');
-    addDecor(2, 162, 24, 'lantern');
+    addDecor(2, 320, 24, 'lantern');
 
     // --- ROOM 3: 琥珀の鐘楼 (Safety catch shelf + R -> tap-tap L -> L -> R -> R -> L) ---
     addWallLR(3, 12, 12);
@@ -196,7 +194,7 @@ export function createTowerEngine(stageWrap, canvas, onStateChange) {
     addPlat(4, 170, 464, 42, 15);
     addPlat(4, 248, 452, 40, 14);  // flat tap-tap R! (R -> R!)
     addPlat(4, 152, 352, 42, 15);
-    addPlat(4, 60, 248, 42, 15);   // L -> L!
+    addPlat(4, 140, 248, 42, 15);  // Keep the entry ledge's straight-up lane clear.
     addPlat(4, 154, 146, 42, 15);
     addPlat(4, 232, 58, 46, 15);   // R -> R!
     addDecor(4, 180, 355, 'crack');
@@ -222,10 +220,10 @@ export function createTowerEngine(stageWrap, canvas, onStateChange) {
     addPlat(6, 60, 462, 38, 14);
     addPlat(6, 142, 366, 38, 14);
     addPlat(6, 216, 354, 38, 14);  // flat tap-tap R! (R -> R!)
-    addPlat(6, 122, 248, 38, 14);
+    addPlat(6, 80, 248, 38, 14);   // Keep the entry ledge's straight-up lane clear.
     addPlat(6, 210, 142, 38, 14);
-    addPlat(6, 120, 58, 44, 15);
-    addDecor(6, 180, 240, 'starRune');
+    addPlat(6, 80, 58, 44, 15);
+    addDecor(6, 300, 240, 'starRune');
     addDecor(6, 142, 24, 'lantern');
 
     // --- ROOM 7: 針の時計台 (Safety catch shelf + L -> L -> R -> tap-tap R -> L -> R) ---
@@ -249,7 +247,7 @@ export function createTowerEngine(stageWrap, canvas, onStateChange) {
     addPlat(8, 192, 356, 36, 14, 'gold'); // flat tap-tap L!
     addPlat(8, 116, 344, 38, 14, 'gold'); // flat tap-tap L! (L -> L!)
     addPlat(8, 202, 242, 38, 14, 'gold');
-    addPlat(8, 114, 134, 38, 14, 'gold');
+    addPlat(8, 166, 134, 38, 14, 'gold'); // Keep the entry ledge's straight-up lane clear.
     addPlat(8, 204, 58, 44, 15, 'gold');
     addDecor(8, 180, 250, 'gear');
     addDecor(8, 226, 24, 'lantern');

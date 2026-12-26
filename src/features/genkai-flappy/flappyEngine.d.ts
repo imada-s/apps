@@ -51,6 +51,7 @@ export interface FlappyEngine {
   initialize: () => void;
   resizeCanvas: () => void;
   startGame: () => void;
+  returnToTitle: () => void;
   flap: () => void;
   handlePointerDown: (event: PointerEvent) => void;
   handleKeyDown: (event: KeyboardEvent) => void;
