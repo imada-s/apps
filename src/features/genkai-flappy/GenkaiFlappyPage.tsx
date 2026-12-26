@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Volume2, VolumeX } from 'lucide-react';
+import OtherGamesLink from '../../components/OtherGamesLink';
+import XShareLink from '../../components/XShareLink';
 import {
   createFlappyEngine,
   type FlappyEngine,
@@ -115,7 +117,7 @@ export default function GenkaiFlappyPage() {
               <span className="zone-dot" />
               <span>{ui.zone?.label ?? 'WARM UP'}</span>
             </div>
-            <div className="hud-spacer" />
+            <XShareLink route="/genkai-flappy" text="『限界フラッピー』に挑戦中！30本の壁を越えられるか？ #限界フラッピー">𝕏</XShareLink>
             <button className="icon-btn" type="button" aria-label="サウンド切替" onClick={() => engineRef.current?.toggleMute()}>
               {ui.muted ? <VolumeX aria-hidden="true" /> : <Volume2 aria-hidden="true" />}
             </button>
@@ -150,6 +152,7 @@ export default function GenkaiFlappyPage() {
               <button className="bevel-btn bevel-btn-gacha" type="button" onClick={() => engineRef.current?.openGacha('gacha')}>
                 🎁 ガチャ・見た目 ({skinCountText})
               </button>
+              <OtherGamesLink className="flappy-other-games" />
               <div className="tap-hint">タップ / クリック / Space で羽ばたく</div>
             </div>
           </section>
@@ -191,11 +194,12 @@ export default function GenkaiFlappyPage() {
                     <button className="bevel-btn bevel-btn-gacha" type="button" onClick={() => engineRef.current?.openGacha('gacha')}>
                       🎁 ガチャ
                     </button>
-                    <button className="bevel-btn bevel-btn-share" type="button" onClick={() => engineRef.current?.copyShareText()}>
-                      𝕏 シェア文をコピー
+                    <button className="bevel-btn bevel-btn-share" type="button" onClick={() => engineRef.current?.shareOnX()}>
+                      𝕏 Xに投稿する
                     </button>
                   </div>
                 </div>
+                <OtherGamesLink className="flappy-other-games" />
               </div>
             </section>
           )}

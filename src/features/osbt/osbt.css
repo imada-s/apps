@@ -10,6 +10,11 @@
   background-color: #f5f8fc;
 }
 
+.mobile-app .osbt-other-games {
+  width: 100%;
+  justify-content: center;
+}
+
 .mobile-app .osbt-card {
   width: 128px;
   height: 172px;

@@ -1,3 +1,5 @@
+import { openXPost } from '../../utils/xShare';
+
 export function createFlappyEngine(gameFrame, canvas, onStateChange) {
   const publish = (update) => onStateChange(update);
 // Logical portrait coordinates (9:16)
@@ -463,33 +465,8 @@ export function createFlappyEngine(gameFrame, canvas, onStateChange) {
         return `【限界フラッピー】\nスコア：${score}本（${rankTag}）\n見た目：${eqSkin.name}（${eqSkin.rar}）\n死因：${tag}\nハイスコア：${bestScore}本\n\n30本からが本番。あなたは耐えられる？\n#限界フラッピー #フラッピー`;
       }
 
-      function copyShareText() {
-        const text = buildShareText();
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(text).then(function () {
-            showToast("シェア文をコピーしました！");
-          }).catch(function () {
-            fallbackCopy(text);
-          });
-        } else {
-          fallbackCopy(text);
-        }
-      }
-
-      function fallbackCopy(text) {
-        try {
-          const ta = document.createElement("textarea");
-          ta.value = text;
-          ta.style.position = "fixed";
-          ta.style.left = "-9999px";
-          document.body.appendChild(ta);
-          ta.select();
-          document.execCommand("copy");
-          document.body.removeChild(ta);
-          showToast("シェア文をコピーしました！");
-        } catch (e) {
-          showToast("コピーに失敗しました");
-        }
+      function shareOnX() {
+        openXPost(buildShareText(), '/genkai-flappy');
       }
 
       // Canvas sizing (Retina crisp)
@@ -1697,6 +1674,6 @@ export function createFlappyEngine(gameFrame, canvas, onStateChange) {
         toggleMute: toggleMute, openGacha: openGachaModal, closeGacha: closeGachaModal,
         setGachaTab: switchGachaTab, pull: performPull, equipSkin: equipSkin,
         getSkins: function () { return SKINS; }, drawSkinPreview: renderSkinPreviewCanvas,
-        copyShareText: copyShareText, destroy: destroy
+        shareOnX: shareOnX, destroy: destroy
       };
 }

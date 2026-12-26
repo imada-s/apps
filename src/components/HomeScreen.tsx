@@ -1,4 +1,6 @@
 import type { AchievementSummary, ConversationSummary } from '../types/ui';
+import OtherGamesLink from './OtherGamesLink';
+import XShareLink from './XShareLink';
 
 interface HomeScreenProps {
   isOpen: boolean;
@@ -16,8 +18,13 @@ export function HomeScreen({ isOpen, appTitle, listTitle, achievementHeading, co
   return (
     <section className={`screen home-screen${isOpen ? '' : ' slid-out'}`} aria-label={listTitle}>
       <header className="home-header">
-        <span>{listTitle}</span>
-        <span className="home-sub">{appTitle}</span>
+        <div className="home-header-title">
+          <span>{listTitle}</span>
+          <span className="home-sub">{appTitle}</span>
+        </div>
+        <XShareLink route="/kisaragi-station" text="『きさらぎ駅からの脱出』に挑戦中。美咲と一緒に、駅からの脱出を目指そう。">
+          𝕏
+        </XShareLink>
       </header>
       <div className="talk-list">
         <button className="talk-item" type="button" onClick={onOpenConversation}>
@@ -34,6 +41,9 @@ export function HomeScreen({ isOpen, appTitle, listTitle, achievementHeading, co
             <span><span className="ach-title">{achievement.isUnlocked ? achievement.title : achievement.lockedTitle}</span><span className="ach-desc">{achievement.isUnlocked ? achievement.unlockedDescription : achievement.lockedDescription}</span></span>
           </div>
         ))}
+        <div className="home-games-entry">
+          <OtherGamesLink />
+        </div>
       </div>
     </section>
   );

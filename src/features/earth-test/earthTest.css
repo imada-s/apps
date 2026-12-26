@@ -651,6 +651,7 @@
       color: var(--muted);
       margin: 0 0 20px;
       line-height: 1.6;
+      white-space: pre-line;
     }
     .earth-test-root .cert-card {
       width: 100%;

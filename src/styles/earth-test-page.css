@@ -1,5 +1,4 @@
 .earth-test-root .mission-tag { color: var(--accent); }
-.earth-test-root .top-bar-spacer { width: 62px; }
 .earth-test-root .intro-content { margin: auto 0; }
 .earth-test-root .intro-badge { margin-bottom: 12px; text-align: center; }
 .earth-test-root .practice-heading { color: var(--text); font-size: 15px; font-weight: 900; }
@@ -8,5 +7,8 @@
   max-width: 300px;
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 12px;
+}
+.earth-test-root .overlay-actions > .btn {
+  margin-bottom: 0;
 }

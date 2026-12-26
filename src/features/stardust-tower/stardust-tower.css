@@ -95,6 +95,11 @@
     text-overflow: ellipsis;
   }
 
+  .stardust-root .tower-other-games {
+    width: min(100%, 280px);
+    justify-content: center;
+  }
+
   .stardust-root .area-dot {
     width: 8px;
     height: 8px;

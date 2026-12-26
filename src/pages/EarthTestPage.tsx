@@ -1,11 +1,13 @@
 import { useEffect, useRef, useState } from 'react';
 import { Grid2X2, Info, Play, Volume2, VolumeX } from 'lucide-react';
+import OtherGamesLink from '../components/OtherGamesLink';
+import XShareLink from '../components/XShareLink';
 import {
   createEarthTestEngine,
   type EarthTestEngine,
   type EarthTestUiState,
 } from '../features/earth-test/earthTestEngine';
-import './earth-test-page.css';
+import '../styles/earth-test-page.css';
 import '../features/earth-test/earthTest.css';
 
 const INITIAL_STATE: EarthTestUiState = {
@@ -85,7 +87,12 @@ export default function EarthTestPage() {
       <section id="title-screen" className={`screen${ui.screen === 'title' ? ' active' : ''}`}>
         <div className="top-bar">
           <span className="brand-tag"><span className="brand-dot" />SECTOR 08 // EARTH TEST</span>
-          {renderSoundButton()}
+          <div className="site-header-actions">
+            <XShareLink route="/earth-test" text="『地球人適性検査』に挑戦中！全8試験に合格して、地球人代表を目指そう。 #EARTH_TEST">
+              𝕏
+            </XShareLink>
+            {renderSoundButton()}
+          </div>
         </div>
 
         <div className="title-body">
@@ -146,6 +153,7 @@ export default function EarthTestPage() {
               <span>・タップ／長押し／スワイプのみで操作可能</span>
             </div>
           </div>
+          <OtherGamesLink />
         </div>
       </section>
 
@@ -153,7 +161,6 @@ export default function EarthTestPage() {
         <div className="top-bar">
           <button className="btn btn-secondary btn-sm" onClick={() => engineRef.current?.setScreen('title')}>← 戻る</button>
           <span className="brand-tag mission-tag">MISSION START</span>
-          <span className="top-bar-spacer" />
         </div>
         <div className="intro-content">
           <div className="intro-badge"><div className="pill-badge">未知との遭遇 // FILE 00</div></div>
@@ -191,7 +198,6 @@ export default function EarthTestPage() {
         <div className="top-bar">
           <button className="btn btn-secondary btn-sm" onClick={() => engineRef.current?.setScreen('title')}>← 戻る</button>
           <span className="practice-heading">全30種 練習モード</span>
-          <span className="top-bar-spacer" />
         </div>
         <div className="cat-tabs">
           {categories.map((item) => (

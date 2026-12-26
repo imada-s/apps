@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import type { ConversationChoice, ConversationMessage } from '../types/ui';
+import XShareLink from './XShareLink';
 
 interface ChatScreenProps {
   isOpen: boolean;
@@ -29,7 +30,13 @@ export function ChatScreen({ isOpen, contactName, chatLabel, messages, choices, 
 
   return (
     <section className={`screen chat-screen${isOpen ? ' active' : ''}`} aria-label={chatLabel}>
-      <header className="chat-header"><button className="back-btn" type="button" aria-label="戻る" onClick={onBack}>‹</button><span>{contactName}</span></header>
+      <header className="chat-header">
+        <button className="back-btn" type="button" aria-label="戻る" onClick={onBack}>‹</button>
+        <span>{contactName}</span>
+        <div className="site-header-actions">
+          <XShareLink route="/kisaragi-station" text="『きさらぎ駅からの脱出』に挑戦中。美咲と一緒に、駅からの脱出を目指そう。">𝕏</XShareLink>
+        </div>
+      </header>
       <div className="chat-container" role="log" aria-live="polite" ref={chatRef}>
         {messages.map((message) => message.date ? (
           <div className="date-divider" key={message.id}>{message.date}</div>

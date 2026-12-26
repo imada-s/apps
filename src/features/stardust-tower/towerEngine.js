@@ -1,3 +1,5 @@
+import { openXPost } from '../../utils/xShare';
+
 export function createTowerEngine(stageWrap, canvas, onStateChange) {
   const ctx = canvas.getContext('2d');
   if (!ctx) throw new Error('Canvas 2D context is unavailable');
@@ -711,31 +713,7 @@ export function createTowerEngine(stageWrap, canvas, onStateChange) {
       ? `『星屑の塔と約束の灯』を登頂しました！\n記録：${fmtTime(state.elapsedTime)} / ジャンプ ${state.jumps}回 / 落下 ${state.falls}回（最大落下 ${maxM}m）\nもう一度、街に灯りが戻ったよ。\n#星屑の塔と約束の灯`
       : `『星屑の塔と約束の灯』挑戦中！\n現在：Area ${area.id + 1}「${area.name}」\n時間 ${fmtTime(state.elapsedTime)} / ジャンプ ${state.jumps}回 / 落下 ${state.falls}回（最大落下 ${maxM}m）\n#星屑の塔と約束の灯`;
 
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text)
-        .then(() => showToast('X用シェア文をコピーしました！'))
-        .catch(() => fallbackCopy(text));
-    } else {
-      fallbackCopy(text);
-    }
-  }
-
-  function fallbackCopy(text) {
-    const ta = document.createElement('textarea');
-    ta.value = text;
-    ta.style.position = 'fixed';
-    ta.style.opacity = '0';
-    document.body.appendChild(ta);
-    ta.select();
-    let copied = false;
-    try {
-      copied = document.execCommand('copy');
-    } catch {
-      copied = false;
-    } finally {
-      document.body.removeChild(ta);
-    }
-    showToast(copied ? 'X用シェア文をコピーしました！' : 'コピーできませんでした。');
+    openXPost(text, '/stardust-tower');
   }
 
   /* =========================================================

@@ -1,4 +1,6 @@
 import { useEffect, useRef, useState, type CSSProperties, type PointerEvent } from 'react';
+import OtherGamesLink from '../../components/OtherGamesLink';
+import XShareLink from '../../components/XShareLink';
 import { createTowerEngine, type TowerEngine, type TowerUiState } from './towerEngine';
 import './stardust-tower.css';
 
@@ -119,6 +121,7 @@ export default function StardustTowerPage() {
           </div>
         </div>
         <div className="hud-actions">
+          <XShareLink route="/stardust-tower" text="『星屑の塔と約束の灯』に挑戦中！約束の灯が待つ塔の頂上を目指そう。 #星屑の塔と約束の灯">𝕏</XShareLink>
           <button className="icon-btn" type="button" aria-label="サウンド切替" title="サウンド切替" onClick={() => engineRef.current?.toggleMute()}>
             {ui.muted ? (
               <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" /><line x1="22" y1="9" x2="16" y2="15" /><line x1="16" y1="9" x2="22" y2="15" /></svg>
@@ -204,6 +207,7 @@ export default function StardustTowerPage() {
                   </button>
                 )}
                 <div className="ts-hint">← ↑ → で方向を選び、長押しで跳ぶ</div>
+                <OtherGamesLink className="tower-other-games" />
               </div>
             </div>
           </section>
@@ -222,7 +226,7 @@ export default function StardustTowerPage() {
               </div>
               <div className="menu-list">
                 <button className="primary-btn" type="button" onClick={() => engineRef.current?.resumeGame()}>塔へ戻る</button>
-                <button className="secondary-btn" type="button" onClick={() => engineRef.current?.shareInProgress()}>現在の記録をX用にコピー</button>
+                <button className="secondary-btn" type="button" onClick={() => engineRef.current?.shareInProgress()}>現在の記録をXに投稿</button>
                 <button className="secondary-btn danger-btn" type="button" onClick={() => engineRef.current?.openResetConfirmation()}>最初からやり直す</button>
               </div>
               <div className="save-note">着地するたびに自動でセーブされています</div>
@@ -256,7 +260,7 @@ export default function StardustTowerPage() {
                 <Stat label="総落下回数" value={ui.endingFalls} />
                 <Stat label="最大落下距離" value={ui.endingMaxFall} />
               </div>
-              <button className="x-share-btn" type="button" onClick={() => engineRef.current?.shareClear()}>𝕏 登頂記録をコピーしてシェア</button>
+              <button className="x-share-btn" type="button" onClick={() => engineRef.current?.shareClear()}>𝕏 登頂記録を投稿</button>
               <button className="secondary-btn" type="button" onClick={() => engineRef.current?.playAgain()}>最初からもう一度登る</button>
             </div>
           </div>

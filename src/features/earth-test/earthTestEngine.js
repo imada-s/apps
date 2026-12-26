@@ -1,3 +1,5 @@
+import { openXPost } from '../../utils/xShare';
+
 export function createEarthTestEngine(canvas, onStateChange) {
   const emit = (update) => onStateChange(update);
 
@@ -1940,9 +1942,9 @@ export function createEarthTestEngine(canvas, onStateChange) {
         overlay.hideDescription = true;
         overlay.certificate = true;
         overlay.buttons.push(
-          createButton('🐦 認定証をコピーしてXで自慢', 'primary', () => copyShare(8, true)),
-          createButton('🔄 もう1回検査を受ける', 'secondary', retryRun),
-          createButton('🏠 タイトルへ', 'secondary', returnToTitle),
+          createButton('𝕏 認定証をXに投稿', 'primary', () => shareOnX(8, true)),
+          createButton('もう1回検査を受ける', 'secondary', retryRun),
+          createButton('タイトルへ', 'secondary', returnToTitle),
         );
       } else {
         const lines = [
@@ -1963,23 +1965,29 @@ export function createEarthTestEngine(canvas, onStateChange) {
       overlay.title = 'PRACTICE CLEAR!';
       overlay.description = message || state.activeGame.title;
       overlay.buttons.push(
-        createButton('🔄 もう1回練習', 'primary', retryPractice),
-        createButton('📋 一覧へ戻る', 'secondary', returnToPractice),
+        createButton('もう1回練習', 'primary', retryPractice),
+        createButton('一覧へ戻る', 'secondary', returnToPractice),
       );
     } else if (state.mode === 'run') {
       const reached = state.stageIdx;
       overlay.title = 'ERROR! データ初期化';
-      overlay.description = `【TEST ${state.stageIdx + 1}：${state.activeGame.title}】${message} — 👽「あああ！検査データに不整合が！また最初からだ…！」`;
+      overlay.description = [
+        `TEST ${state.stageIdx + 1} / 8 で失敗`,
+        `検査No.${String(state.activeGame.id).padStart(2, '0')}「${state.activeGame.title}」`,
+        ...(message ? [message] : []),
+        '',
+        '👽「検査データに不整合が！TEST 1からやり直しだ…！」',
+      ].join('\n');
       overlay.buttons.push(
-        createButton('🔄 TEST 1 からやり直す', 'danger', retryRun),
-        createButton('🐦 結果をコピーしてXに投稿', 'secondary', () => copyShare(reached, false)),
-        createButton('🏠 タイトルへ', 'secondary', returnToTitle),
+        createButton('TEST 1 からやり直す', 'danger', retryRun),
+        createButton('𝕏 結果をXに投稿', 'secondary', () => shareOnX(reached, false)),
+        createButton('タイトルへ', 'secondary', returnToTitle),
       );
     } else {
       overlay.title = 'FAILED…';
       overlay.buttons.push(
-        createButton('🔄 リトライ', 'danger', retryPractice),
-        createButton('📋 一覧へ戻る', 'secondary', returnToPractice),
+        createButton('リトライ', 'danger', retryPractice),
+        createButton('一覧へ戻る', 'secondary', returnToPractice),
       );
     }
 
@@ -1988,35 +1996,11 @@ export function createEarthTestEngine(canvas, onStateChange) {
     emit({ overlay });
   }
 
-  function copyShare(cleared, allClear) {
+  function shareOnX(cleared, allClear) {
     const text = allClear
       ? '『地球人適性検査 ― EARTH TEST ―』全8問合格！銀河系公認・地球人代表に認定されました🏅 #EARTH_TEST #地球人適性検査'
-      : `『地球人適性検査 ― EARTH TEST ―』TEST ${cleared + 1}「${state.activeGame.title}」でERROR！検査データ初期化された…👽 #EARTH_TEST #地球人適性検査`;
-
-    const showToast = (copied) => emit({ toast: copied ? 'コピーしました' : 'コピーに失敗しました' });
-    const fallbackCopy = () => {
-      const textarea = document.createElement('textarea');
-      textarea.value = text;
-      textarea.style.position = 'fixed';
-      textarea.style.opacity = '0';
-      document.body.appendChild(textarea);
-      textarea.select();
-      try {
-        showToast(document.execCommand('copy'));
-      } catch {
-        showToast(false);
-      } finally {
-        textarea.remove();
-      }
-    };
-
-    if (!navigator.clipboard?.writeText) {
-      fallbackCopy();
-      return;
-    }
-    navigator.clipboard.writeText(text)
-      .then(() => showToast(true))
-      .catch(fallbackCopy);
+      : `『地球人適性検査 ― EARTH TEST ―』TEST ${cleared + 1}「No.${String(state.activeGame.id).padStart(2, '0')} ${state.activeGame.title}」でERROR！検査データが初期化された…👽 #EARTH_TEST #地球人適性検査`;
+    openXPost(text, '/earth-test');
   }
 
   function getPosition(event) {

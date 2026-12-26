@@ -20,6 +20,8 @@ import {
   Zap,
   ScrollText,
 } from 'lucide-react';
+import OtherGamesLink from '../../components/OtherGamesLink';
+import XShareLink from '../../components/XShareLink';
 import './osbt.css';
 
 // ==========================================
@@ -1291,7 +1293,10 @@ export default function OsbtGame() {
     return (
       <div className="mobile-app light-game name-screen min-h-screen bg-gradient-to-br from-slate-950 via-cyan-950 to-blue-950 text-white flex flex-col items-center justify-center p-4">
         <div className="name-card w-full max-w-md bg-slate-900/80 backdrop-blur-xl border border-cyan-500/30 rounded-3xl p-6 sm:p-8 shadow-2xl shadow-cyan-950/60">
-          <div className="flex items-center justify-end mb-3">
+          <div className="flex items-center justify-end gap-2 mb-3">
+            <XShareLink route="/osbt" text="『おさバト』で日本の魚たちとカードバトルに挑戦中！ #おさバト">
+              𝕏
+            </XShareLink>
             <button
               type="button"
               onClick={toggleMute}
@@ -1362,6 +1367,7 @@ export default function OsbtGame() {
               ルールを確認する
             </button>
           </form>
+          <OtherGamesLink className="osbt-other-games" />
         </div>
 
         {showRulesModal && <RulesModal onClose={() => setShowRulesModal(false)} />}
@@ -1415,7 +1421,6 @@ export default function OsbtGame() {
               </button>
             </div>
           </div>
-
           {/* 4地域カード */}
           <div className="region-picker grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-6">
             {REGION_LIST.map((reg) => {
@@ -1904,6 +1909,13 @@ export default function OsbtGame() {
               <Compass className="w-4 h-4 text-cyan-400" />
               海域選択へ
             </button>
+            <XShareLink
+              route="/osbt"
+              text={`『おさバト』対戦結果：${isWin ? '勝利' : isDraw ? '引き分け' : '敗北'}。${player.name}（${REGIONS[player.regionId].name}）で日本の海を戦い抜いた！ #おさバト`}
+              className="osbt-result-share flex-1 py-3.5 px-4 rounded-xl font-bold"
+            >
+              𝕏 結果をシェア
+            </XShareLink>
           </div>
         </div>
       </div>

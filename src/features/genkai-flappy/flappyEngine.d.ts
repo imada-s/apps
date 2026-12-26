@@ -62,7 +62,7 @@ export interface FlappyEngine {
   equipSkin: (id: string) => void;
   getSkins: () => FlappySkin[];
   drawSkinPreview: (canvas: HTMLCanvasElement, skin: FlappySkin, locked: boolean) => void;
-  copyShareText: () => void;
+  shareOnX: () => void;
   destroy: () => void;
 }
 
