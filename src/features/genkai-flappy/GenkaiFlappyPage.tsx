@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Volume2, VolumeX } from 'lucide-react';
 import OtherGamesLink from '../../components/OtherGamesLink';
-import XShareLink from '../../components/XShareLink';
 import {
   createFlappyEngine,
   type FlappyEngine,
@@ -117,9 +116,6 @@ export default function GenkaiFlappyPage() {
               <span className="zone-dot" />
               <span>{ui.zone?.label ?? 'WARM UP'}</span>
             </div>
-            {ui.screen === 'title' && (
-              <XShareLink route="/genkai-flappy" text="『限界フラッピー』に挑戦中！30本の壁を越えられるか？ #限界フラッピー">𝕏</XShareLink>
-            )}
             <button className="icon-btn" type="button" aria-label="サウンド切替" onClick={() => engineRef.current?.toggleMute()}>
               {ui.muted ? <VolumeX aria-hidden="true" /> : <Volume2 aria-hidden="true" />}
             </button>
@@ -132,8 +128,6 @@ export default function GenkaiFlappyPage() {
           <section className={`overlay-screen title-screen${ui.screen === 'title' ? '' : ' hidden'}`}>
             <div className="title-header">
               <h1 className="title-logo">限界<span className="accent">フラッピー</span></h1>
-            </div>
-            <div className="title-footer">
               <div className="title-stats-row">
                 <div className="best-chip">
                   <span>BEST</span>
@@ -144,16 +138,22 @@ export default function GenkaiFlappyPage() {
                   <span>PT</span>
                 </div>
               </div>
-              <button className="bevel-btn bevel-btn-primary" type="button" onClick={() => engineRef.current?.startGame()}>
-                スタート
-              </button>
-              <button className="bevel-btn bevel-btn-gacha" type="button" onClick={() => engineRef.current?.openGacha('gacha')}>
-                ガチャ・見た目 ({skinCountText})
-              </button>
-              <OtherGamesLink className="flappy-other-games flappy-home-link bevel-btn bevel-btn-purple" />
-              <div className="tap-hint">タップ / クリック / Space で羽ばたく</div>
+            </div>
+            <div className="title-footer">
+              <div className="title-actions">
+                <button className="bevel-btn bevel-btn-primary" type="button" onClick={() => engineRef.current?.startGame()}>
+                  スタート
+                </button>
+                <button className="bevel-btn bevel-btn-gacha" type="button" onClick={() => engineRef.current?.openGacha('gacha')}>
+                  ガチャ・着せ替え ({skinCountText})
+                </button>
+                <OtherGamesLink className="flappy-other-games flappy-home-link bevel-btn bevel-btn-purple" />
+              </div>
             </div>
           </section>
+          {ui.screen === 'title' && (
+            <div className="tap-hint title-tap-hint">タップ / クリック / Space で羽ばたく</div>
+          )}
 
           {ui.gameOver && (
             <section className="overlay-screen gameover-screen">
@@ -193,7 +193,7 @@ export default function GenkaiFlappyPage() {
                       ガチャ
                     </button>
                     <button className="bevel-btn bevel-btn-share" type="button" onClick={() => engineRef.current?.shareOnX()}>
-                      𝕏 Xに投稿する
+                      Xに投稿する
                     </button>
                   </div>
                 </div>
@@ -213,14 +213,14 @@ export default function GenkaiFlappyPage() {
               className="gacha-modal"
               role="dialog"
               aria-modal="true"
-              aria-label="見た目ガチャと図鑑"
+              aria-label="ガチャと着せ替え図鑑"
               onClick={(event) => {
                 if (event.target === event.currentTarget) engineRef.current?.closeGacha();
               }}
             >
               <div className="gacha-panel">
                 <div className="gacha-header">
-                  <div className="gacha-title">見た目ガチャ</div>
+                  <div className="gacha-title">着せ替えガチャ</div>
                   <div className="gacha-pt-display"><strong>{ui.points}</strong><span>PT</span></div>
                   <button className="close-btn" type="button" aria-label="閉じる" onClick={() => engineRef.current?.closeGacha()}>×</button>
                 </div>
@@ -237,7 +237,7 @@ export default function GenkaiFlappyPage() {
                     type="button"
                     onClick={() => engineRef.current?.setGachaTab('skins')}
                   >
-                    見た目 ({skinCountText})
+                    着せ替え ({skinCountText})
                   </button>
                 </div>
                 <div className="gacha-body">
@@ -253,7 +253,7 @@ export default function GenkaiFlappyPage() {
                         >
                           {ui.capsuleState === 'rolling'
                             ? ui.pullAmount === 5 ? '5連ガチャ抽選中…' : 'ガチャ抽選中…'
-                            : <>クリアした本数分 PT が貯まる！<br />全20種類・かぶりアリ</>}
+                            : <>クリアした本数分 PT が貯まる！<br />全20種類</>}
                         </div>
                         <div className={`result-grid${ui.pullResults.length === 0 ? ' hidden' : ''}${ui.pullAmount === 1 ? ' single' : ''}`}>
                           {ui.pullResults.map((result) => (

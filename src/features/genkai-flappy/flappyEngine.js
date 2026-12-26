@@ -462,7 +462,7 @@ export function createFlappyEngine(gameFrame, canvas, onStateChange) {
 
         const [tag] = getDeathCopy(deathReason, score);
         const eqSkin = getSkinById(gachaData.equipped);
-        return `【限界フラッピー】\nスコア：${score}本（${rankTag}）\n見た目：${eqSkin.name}（${eqSkin.rar}）\n死因：${tag}\nハイスコア：${bestScore}本\n\n30本からが本番。あなたは耐えられる？\n#限界フラッピー #フラッピー`;
+        return `【限界フラッピー】\nスコア：${score}本（${rankTag}）\n着せ替え：${eqSkin.name}（${eqSkin.rar}）\n死因：${tag}\nハイスコア：${bestScore}本\n\n30本からが本番。あなたは耐えられる？\n#限界フラッピー #フラッピー`;
       }
 
       function shareOnX() {
