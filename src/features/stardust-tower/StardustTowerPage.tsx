@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState, type CSSProperties, type PointerEvent } from 'react';
 import OtherGamesLink from '../../components/OtherGamesLink';
-import XShareLink from '../../components/XShareLink';
 import { createTowerEngine, type TowerEngine, type TowerUiState } from './towerEngine';
 import './stardust-tower.css';
 
@@ -121,7 +120,6 @@ export default function StardustTowerPage() {
           </div>
         </div>
         <div className="hud-actions">
-          <XShareLink route="/stardust-tower" text="『星屑の塔と約束の灯』に挑戦中！約束の灯が待つ塔の頂上を目指そう。 #星屑の塔と約束の灯">𝕏</XShareLink>
           <button className="icon-btn" type="button" aria-label="サウンド切替" title="サウンド切替" onClick={() => engineRef.current?.toggleMute()}>
             {ui.muted ? (
               <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" /><line x1="22" y1="9" x2="16" y2="15" /><line x1="16" y1="9" x2="22" y2="15" /></svg>
@@ -206,7 +204,6 @@ export default function StardustTowerPage() {
                     続きから再開
                   </button>
                 )}
-                <div className="ts-hint">← ↑ → で方向を選び、長押しで跳ぶ</div>
                 <OtherGamesLink className="tower-other-games" />
               </div>
             </div>
@@ -227,6 +224,7 @@ export default function StardustTowerPage() {
               <div className="menu-list">
                 <button className="primary-btn" type="button" onClick={() => engineRef.current?.resumeGame()}>塔へ戻る</button>
                 <button className="secondary-btn" type="button" onClick={() => engineRef.current?.shareInProgress()}>現在の記録をXに投稿</button>
+                <button className="secondary-btn" type="button" onClick={() => engineRef.current?.backToTitle()}>タイトル画面に戻る</button>
                 <button className="secondary-btn danger-btn" type="button" onClick={() => engineRef.current?.openResetConfirmation()}>最初からやり直す</button>
               </div>
               <div className="save-note">着地するたびに自動でセーブされています</div>
@@ -279,7 +277,6 @@ export default function StardustTowerPage() {
             onPointerLeave={releaseDirection}
           >
             <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="15 18 9 12 15 6" /></svg>
-            <span className="ctrl-sub">左</span>
           </button>
           <button
             className={`ctrl-btn ctrl-dir${ui.direction === 0 ? ' active' : ''}${pressedDirection === 0 ? ' pressed' : ''}`}
@@ -291,7 +288,6 @@ export default function StardustTowerPage() {
             onPointerLeave={releaseDirection}
           >
             <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="12" y1="19" x2="12" y2="5" /><polyline points="6 11 12 5 18 11" /></svg>
-            <span className="ctrl-sub">真上</span>
           </button>
           <button
             className={`ctrl-btn ctrl-dir${ui.direction === 1 ? ' active' : ''}${pressedDirection === 1 ? ' pressed' : ''}`}
@@ -303,7 +299,6 @@ export default function StardustTowerPage() {
             onPointerLeave={releaseDirection}
           >
             <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="9 18 15 12 9 6" /></svg>
-            <span className="ctrl-sub">右</span>
           </button>
         </div>
         <button
@@ -317,9 +312,7 @@ export default function StardustTowerPage() {
         >
           <span className="jump-charge-fill" style={{ width: `${ui.chargePercent}%` }} />
           <span className="ctrl-label-z">{ui.jumpLabel}</span>
-          <span className="ctrl-sub">長押しして離す</span>
         </button>
-        <div className="hint-strip">PC: ←/↑/→ で方向選択 ・ Space 長押しでジャンプ</div>
       </div>
       <div className={`toast${ui.toast ? ' show' : ''}`} role="status" aria-live="polite">{ui.toast}</div>
     </main>

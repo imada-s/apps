@@ -39,6 +39,7 @@ export interface TowerEngine {
   continueGame: () => void;
   togglePause: () => void;
   resumeGame: () => void;
+  backToTitle: () => void;
   openResetConfirmation: () => void;
   cancelReset: () => void;
   confirmReset: () => void;

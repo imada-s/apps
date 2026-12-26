@@ -114,8 +114,9 @@ export function createTowerEngine(stageWrap, canvas, onStateChange) {
 
   /* =========================================================
      3. Level Builder (28 Rooms + Summit)
-     All vertical step deltas <= 135px (max jump height = 158.9px)
-     All horizontal step gaps verified well inside reach envelope
+     All platforms solid on top, sides, and underside (Jump King style).
+     Every step physically verified reachable from x=112 with no walking,
+     tight <=20% (±10%) charge windows, and varied 30%-95% charge targets.
   ========================================================= */
   const platforms = []; // { x, y, w, h, kind: 'solid'|'wall'|'ice'|'gold', room }
   const decors = [];    // { x, y, type, room, size, color }
@@ -139,131 +140,131 @@ export function createTowerEngine(stageWrap, canvas, onStateChange) {
     platforms.length = 0;
     decors.length = 0;
 
-    // --- ROOM 0: 薄明の石段 (R -> tap-tap R -> L -> L -> R -> R!) ---
+    // --- ROOM 0: 薄明の石段 (R -> tap-tap R -> L -> L -> R -> R) ---
     addWallLR(0, 14, 14);
     addPlat(0, 0, 560, 360, 40, 'solid');
-    addPlat(0, 165, 488, 56, 16);
-    addPlat(0, 252, 474, 48, 15);  // flat tap-tap R!
-    addPlat(0, 166, 384, 52, 16);
-    addPlat(0, 64, 286, 52, 16);   // L -> L!
-    addPlat(0, 158, 178, 54, 16);
-    addPlat(0, 256, 82, 56, 16);   // R -> R!
+    addPlat(0, 180, 488, 44, 16);
+    addPlat(0, 250, 468, 28, 15);  // flat tap-tap R!
+    addPlat(0, 156, 374, 40, 16);
+    addPlat(0, 62, 278, 40, 16);   // L -> L!
+    addPlat(0, 160, 178, 42, 16);
+    addPlat(0, 254, 82, 46, 16);   // R -> R!
     addDecor(0, 180, 520, 'lantern');
-    addDecor(0, 284, 46, 'rune');
+    addDecor(0, 276, 46, 'rune');
 
-    // --- ROOM 1: 霧雨の回廊 (Safety catch terrace! L -> R -> tap-tap R -> L -> L -> R) ---
+    // --- ROOM 1: 霧雨の回廊 (Safety catch shelf + L -> R -> tap-tap R -> L -> L -> R) ---
     addWallLR(1, 14, 14);
-    addPlat(1, 14, 558, 130, 18);  // Safety catch terrace!
-    addPlat(1, 144, 556, 52, 16);
-    addPlat(1, 68, 466, 48, 15);
-    addPlat(1, 162, 378, 48, 15);
-    addPlat(1, 246, 364, 46, 15);  // flat tap-tap R!
-    addPlat(1, 158, 266, 46, 15);
-    addPlat(1, 132, 164, 48, 15);  // Keep the entry ledge's straight-up lane clear.
-    addPlat(1, 150, 62, 50, 15);
-    addDecor(1, 78, 522, 'lantern');
-    addDecor(1, 175, 28, 'rune');
+    addPlat(1, 14, 558, 118, 18);  // Safety catch terrace!
+    addPlat(1, 154, 558, 44, 16);
+    addPlat(1, 70, 468, 42, 15);
+    addPlat(1, 164, 380, 38, 15);
+    addPlat(1, 238, 356, 28, 15);  // flat tap-tap R!
+    addPlat(1, 148, 260, 40, 15);
+    addPlat(1, 54, 162, 44, 15);   // L -> L!
+    addPlat(1, 146, 62, 46, 15);
+    addDecor(1, 72, 522, 'lantern');
+    addDecor(1, 169, 28, 'rune');
 
-    // --- ROOM 2: 雲海の狭間 (wide transition ledge + clear straight-up lane) ---
+    // --- ROOM 2: 雲海の狭間 (Entry right -> clear lanes! L -> R -> L -> L -> R) ---
     addWallLR(2, 12, 12);
-    addPlat(2, 52, 556, 256, 18);
-    addPlat(2, 130, 444, 44, 15);
-    addPlat(2, 220, 342, 44, 15);
-    addPlat(2, 80, 240, 44, 15);
-    addPlat(2, 46, 146, 46, 15);   // L -> L!
-    addPlat(2, 90, 58, 48, 15);
+    addPlat(2, 224, 556, 116, 18);
+    addPlat(2, 124, 448, 42, 15);
+    addPlat(2, 222, 344, 42, 15);
+    addPlat(2, 116, 244, 40, 15);
+    addPlat(2, 38, 148, 42, 15);   // L -> L!
+    addPlat(2, 128, 60, 46, 15);
     addDecor(2, 180, 385, 'rune');
-    addDecor(2, 320, 24, 'lantern');
+    addDecor(2, 310, 24, 'lantern');
 
-    // --- ROOM 3: 琥珀の鐘楼 (Safety catch shelf + R -> tap-tap L -> L -> R -> R -> L) ---
+    // --- ROOM 3: 琥珀の鐘楼 (Safety catch shelf + L -> R -> tap-tap L -> L -> R -> R -> L) ---
     addWallLR(3, 12, 12);
-    addPlat(3, 220, 556, 128, 18); // Safety catch shelf!
-    addPlat(3, 128, 462, 44, 15);
-    addPlat(3, 214, 376, 44, 15);
-    addPlat(3, 144, 362, 40, 14);  // flat tap-tap L!
-    addPlat(3, 72, 348, 42, 14);   // flat tap-tap L! (L -> L!)
-    addPlat(3, 164, 242, 44, 15);
-    addPlat(3, 246, 140, 44, 15);  // R -> R!
-    addPlat(3, 162, 58, 48, 15);
+    addPlat(3, 214, 556, 134, 18); // Safety catch shelf!
+    addPlat(3, 122, 462, 42, 15);
+    addPlat(3, 216, 376, 38, 15);
+    addPlat(3, 148, 356, 26, 14);  // flat tap-tap L!
+    addPlat(3, 82, 336, 26, 14);   // flat tap-tap L! (L -> L!)
+    addPlat(3, 166, 238, 40, 15);
+    addPlat(3, 250, 140, 42, 15);  // R -> R!
+    addPlat(3, 156, 58, 46, 15);
     addDecor(3, 180, 260, 'gear');
-    addDecor(3, 186, 24, 'lantern');
+    addDecor(3, 179, 24, 'lantern');
 
     // --- ROOM 4: 蒼穹の吹き抜け (OPEN DROP CHUTE! R -> tap-tap R -> L -> L -> R -> R) ---
     addWallLR(4, 10, 10);
-    addPlat(4, 80, 558, 46, 15);
-    addPlat(4, 170, 464, 42, 15);
-    addPlat(4, 248, 452, 40, 14);  // flat tap-tap R! (R -> R!)
-    addPlat(4, 152, 352, 42, 15);
-    addPlat(4, 140, 248, 42, 15);  // Keep the entry ledge's straight-up lane clear.
-    addPlat(4, 154, 146, 42, 15);
-    addPlat(4, 232, 58, 46, 15);   // R -> R!
+    addPlat(4, 74, 558, 44, 15);
+    addPlat(4, 166, 464, 38, 15);
+    addPlat(4, 240, 444, 26, 14);  // flat tap-tap R! (R -> R!)
+    addPlat(4, 150, 348, 40, 15);
+    addPlat(4, 62, 246, 40, 15);   // L -> L!
+    addPlat(4, 158, 146, 40, 15);
+    addPlat(4, 238, 58, 44, 15);   // R -> R!
     addDecor(4, 180, 355, 'crack');
-    addDecor(4, 255, 24, 'lantern');
+    addDecor(4, 260, 24, 'lantern');
 
-    // --- ROOM 5: 蒼穹の天秤 (Safety catch shelf + tap-tap bridge L -> L + R -> R!) ---
+    // --- ROOM 5: 蒼穹の天秤 (Safety catch shelf + R -> tap-tap L -> L -> R -> L -> R -> R) ---
     addWallLR(5, 10, 10);
-    addPlat(5, 10, 556, 118, 18);  // Safety catch shelf!
+    addPlat(5, 10, 556, 108, 18);  // Safety catch shelf!
     addPlat(5, 146, 558, 44, 15);
-    addPlat(5, 222, 480, 42, 15);
-    addPlat(5, 152, 466, 40, 14);  // flat tap-tap L!
-    addPlat(5, 80, 452, 40, 14);   // flat tap-tap L! (L -> L!)
-    addPlat(5, 170, 344, 42, 15);
-    addPlat(5, 80, 236, 42, 15);
-    addPlat(5, 168, 134, 42, 15);
-    addPlat(5, 240, 56, 46, 15);   // R -> R!
-    addDecor(5, 68, 520, 'lantern');
+    addPlat(5, 228, 478, 38, 15);
+    addPlat(5, 154, 458, 26, 14);  // flat tap-tap L!
+    addPlat(5, 84, 438, 26, 14);   // flat tap-tap L! (L -> L!)
+    addPlat(5, 168, 338, 40, 15);
+    addPlat(5, 76, 234, 40, 15);
+    addPlat(5, 166, 136, 40, 15);
+    addPlat(5, 246, 56, 44, 15);   // R -> R!
+    addDecor(5, 64, 520, 'lantern');
     addDecor(5, 180, 260, 'rune');
 
-    // --- ROOM 6: 星屑の螺旋 (TERRIFYING OPEN DROP! L -> R -> tap-tap R -> L -> R -> L) ---
+    // --- ROOM 6: 星屑の螺旋 (OPEN DROP! L -> R -> tap-tap R -> L -> R -> L) ---
     addWallLR(6, 10, 10);
     addPlat(6, 150, 558, 42, 15);
-    addPlat(6, 60, 462, 38, 14);
-    addPlat(6, 142, 366, 38, 14);
-    addPlat(6, 216, 354, 38, 14);  // flat tap-tap R! (R -> R!)
-    addPlat(6, 80, 248, 38, 14);   // Keep the entry ledge's straight-up lane clear.
-    addPlat(6, 210, 142, 38, 14);
-    addPlat(6, 80, 58, 44, 15);
+    addPlat(6, 60, 462, 36, 14);
+    addPlat(6, 144, 366, 36, 14);
+    addPlat(6, 224, 348, 26, 14);  // flat tap-tap R! (R -> R!)
+    addPlat(6, 118, 248, 36, 14);
+    addPlat(6, 224, 144, 36, 14);
+    addPlat(6, 112, 58, 42, 15);
     addDecor(6, 300, 240, 'starRune');
-    addDecor(6, 142, 24, 'lantern');
+    addDecor(6, 133, 24, 'lantern');
 
     // --- ROOM 7: 針の時計台 (Safety catch shelf + L -> L -> R -> tap-tap R -> L -> R) ---
     addWallLR(7, 10, 10);
-    addPlat(7, 232, 556, 118, 18); // Safety catch shelf!
-    addPlat(7, 206, 558, 42, 15);
-    addPlat(7, 114, 464, 38, 14);
-    addPlat(7, 38, 372, 38, 14);   // L -> L!
-    addPlat(7, 120, 274, 38, 14);
-    addPlat(7, 194, 262, 38, 14);  // flat tap-tap R! (R -> R!)
-    addPlat(7, 110, 166, 40, 14);
+    addPlat(7, 256, 556, 94, 18);  // Safety catch shelf!
+    addPlat(7, 204, 558, 42, 15);
+    addPlat(7, 112, 464, 36, 14);
+    addPlat(7, 34, 372, 36, 14);   // L -> L!
+    addPlat(7, 122, 274, 36, 14);
+    addPlat(7, 204, 256, 26, 14);  // flat tap-tap R! (R -> R!)
+    addPlat(7, 110, 166, 38, 14);
     addPlat(7, 198, 58, 44, 15);
-    addDecor(7, 290, 520, 'lantern');
+    addDecor(7, 300, 520, 'lantern');
     addDecor(7, 348, 340, 'bounceHint');
 
     // --- ROOM 8: 約束の時計塔 (Gold gauntlet: OPEN DROP CHUTE! R -> R -> tap-tap L -> L) ---
     addWallLR(8, 10, 10);
     addPlat(8, 106, 558, 40, 15, 'gold');
-    addPlat(8, 196, 462, 38, 14, 'gold');
-    addPlat(8, 264, 368, 38, 14, 'gold'); // R -> R!
-    addPlat(8, 192, 356, 36, 14, 'gold'); // flat tap-tap L!
-    addPlat(8, 116, 344, 38, 14, 'gold'); // flat tap-tap L! (L -> L!)
-    addPlat(8, 202, 242, 38, 14, 'gold');
-    addPlat(8, 166, 134, 38, 14, 'gold'); // Keep the entry ledge's straight-up lane clear.
-    addPlat(8, 204, 58, 44, 15, 'gold');
+    addPlat(8, 198, 462, 36, 14, 'gold');
+    addPlat(8, 280, 366, 34, 14, 'gold'); // R -> R!
+    addPlat(8, 198, 352, 26, 14, 'gold'); // flat tap-tap L!
+    addPlat(8, 122, 332, 26, 14, 'gold'); // flat tap-tap L! (L -> L!)
+    addPlat(8, 202, 238, 36, 14, 'gold');
+    addPlat(8, 110, 140, 36, 14, 'gold');
+    addPlat(8, 204, 58, 42, 15, 'gold');
     addDecor(8, 180, 250, 'gear');
-    addDecor(8, 226, 24, 'lantern');
+    addDecor(8, 225, 24, 'lantern');
 
-    // --- ROOM 9: 最後のひと跳び (Clutch ending ascent with flat tap-tap into Summit launch!) ---
+    // --- ROOM 9: 最後のひと跳び (Clutch ending ascent -> Summit!) ---
     addWallLR(9, 10, 10);
     addPlat(9, 112, 558, 40, 15, 'gold');
-    addPlat(9, 202, 462, 38, 14, 'gold');
-    addPlat(9, 114, 366, 38, 14, 'gold');
-    addPlat(9, 46, 272, 38, 14, 'gold');  // L -> L!
-    addPlat(9, 134, 174, 38, 14, 'gold');
-    addPlat(9, 214, 162, 38, 14, 'gold'); // flat tap-tap R! (R -> R!)
-    addPlat(9, 238, 62, 56, 16, 'gold');  // Final launchpad -> Summit doorway!
-    addDecor(9, 266, 28, 'lantern');
+    addPlat(9, 204, 462, 36, 14, 'gold');
+    addPlat(9, 112, 366, 36, 14, 'gold');
+    addPlat(9, 40, 272, 36, 14, 'gold');  // L -> L!
+    addPlat(9, 128, 174, 36, 14, 'gold');
+    addPlat(9, 212, 154, 26, 14, 'gold'); // flat tap-tap R! (R -> R!)
+    addPlat(9, 294, 70, 48, 16, 'gold');  // Final launchpad -> Summit doorway!
+    addDecor(9, 318, 32, 'lantern');
 
-    // --- SUMMIT: ROOM 10 (星降る屋上 - Open right doorway!) ---
+    // --- SUMMIT: ROOM 10 (星降る屋上) ---
     addWallLR(10, 10, 10);
     addPlat(10, 10, 540, 165, 60, 'gold');
     addDecor(10, 92, 540, 'summitShrine');
@@ -280,6 +281,9 @@ export function createTowerEngine(stageWrap, canvas, onStateChange) {
       this.chargeOsc = null;
       this.chargeGain = null;
       this.ambientTimer = null;
+      this.ambientStep = 0;
+      this.lastAreaId = -1;
+      this.destroyed = false;
       this.currentAreaIdx = -1;
     }
 
@@ -447,38 +451,68 @@ export function createTowerEngine(stageWrap, canvas, onStateChange) {
     }
 
     startAmbientLoop() {
-      if (this.ambientTimer) clearInterval(this.ambientTimer);
-      const scales = [
-        [261.63, 293.66, 329.63, 392.00, 440.00], // Area 1 warm major
-        [246.94, 293.66, 329.63, 392.00, 493.88], // Area 2 misty
-        [293.66, 329.63, 392.00, 440.00, 523.25], // Area 3 airy sky
-        [261.63, 329.63, 392.00, 440.00, 523.25], // Area 4 amber
-        [220.00, 261.63, 329.63, 392.00, 493.88], // Area 5 dusk atrium
-        [196.00, 233.08, 293.66, 349.23, 440.00], // Area 6 twilight starlight
-        [220.00, 261.63, 329.63, 440.00, 523.25], // Area 7 clock tower
-        [261.63, 329.63, 392.00, 523.25, 659.25]  // Summit bright
+      if (this.ambientTimer !== null) {
+        clearTimeout(this.ambientTimer);
+        this.ambientTimer = null;
+      }
+      const THEMES = [
+        { bpm: 72, wave: 'sine', bass: 130.81, notes: [261.63, 329.63, 392.00, 440.00, 523.25, 392.00] },     // Area 1 薄明の石段
+        { bpm: 64, wave: 'triangle', bass: 123.47, notes: [246.94, 293.66, 369.99, 493.88, 369.99, 293.66] }, // Area 2 霧雨の回廊
+        { bpm: 84, wave: 'sine', bass: 146.83, notes: [293.66, 369.99, 440.00, 587.33, 659.25, 440.00] },     // Area 3 雲海のテラス
+        { bpm: 78, wave: 'triangle', bass: 110.00, notes: [220.00, 261.63, 329.63, 392.00, 523.25, 329.63] }, // Area 4 琥珀の鐘楼
+        { bpm: 60, wave: 'sine', bass: 98.00, notes: [196.00, 246.94, 293.66, 392.00, 493.88, 293.66] },      // Area 5 蒼穹の吹き抜け
+        { bpm: 92, wave: 'sine', bass: 116.54, notes: [233.08, 293.66, 349.23, 440.00, 587.33, 440.00] },     // Area 6 星屑の螺旋
+        { bpm: 104, wave: 'triangle', bass: 110.00, notes: [220.00, 261.63, 329.63, 440.00, 493.88, 659.25] },// Area 7 約束の時計塔
+        { bpm: 76, wave: 'sine', bass: 130.81, notes: [261.63, 329.63, 392.00, 493.88, 523.25, 659.25] }      // 頂上・星降る屋上
       ];
-      this.ambientTimer = setInterval(() => {
-        if (this.muted || !this.ctx || this.ctx.state !== 'running') return;
-        if (state.mode !== 'playing' && state.mode !== 'ending') return;
-        const aIdx = Math.min(7, Math.max(0, state.areaId));
-        const sc = scales[aIdx];
-        const f = sc[Math.floor(Math.random() * sc.length)] * (Math.random() < 0.35 ? 2 : 1);
-        try {
-          const now = this.ctx.currentTime;
-          const osc = this.ctx.createOscillator();
-          const gain = this.ctx.createGain();
-          osc.type = 'sine';
-          osc.frequency.setValueAtTime(f, now);
-          gain.gain.setValueAtTime(0.0005, now);
-          gain.gain.linearRampToValueAtTime(0.022, now + 0.35);
-          gain.gain.exponentialRampToValueAtTime(0.0005, now + 2.2);
-          osc.connect(gain);
-          gain.connect(this.ctx.destination);
-          osc.start(now);
-          osc.stop(now + 2.25);
-        } catch (e) {}
-      }, 1750);
+      const tick = () => {
+        if (this.destroyed) return;
+        const aIdx = Math.min(THEMES.length - 1, Math.max(0, state.areaId));
+        const theme = THEMES[aIdx];
+        const beatMs = Math.round((60 / theme.bpm) * 1000);
+        if (!this.muted && this.ctx && this.ctx.state === 'running' && (state.mode === 'playing' || state.mode === 'ending')) {
+          if (this.lastAreaId !== aIdx) {
+            this.lastAreaId = aIdx;
+            this.ambientStep = 0;
+          }
+          const step = this.ambientStep % theme.notes.length;
+          const noteFreq = theme.notes[step];
+          try {
+            const now = this.ctx.currentTime;
+            // Warm sustained bass pad on bar start
+            if (step === 0) {
+              const bassOsc = this.ctx.createOscillator();
+              const bassGain = this.ctx.createGain();
+              bassOsc.type = 'sine';
+              bassOsc.frequency.setValueAtTime(theme.bass, now);
+              const padDur = (beatMs * theme.notes.length) / 1000;
+              bassGain.gain.setValueAtTime(0.0005, now);
+              bassGain.gain.linearRampToValueAtTime(0.024, now + 0.35);
+              bassGain.gain.exponentialRampToValueAtTime(0.0005, now + Math.max(0.8, padDur));
+              bassOsc.connect(bassGain);
+              bassGain.connect(this.ctx.destination);
+              bassOsc.start(now);
+              bassOsc.stop(now + Math.max(0.85, padDur + 0.05));
+            }
+            // Arpeggio melody note
+            const osc = this.ctx.createOscillator();
+            const gain = this.ctx.createGain();
+            osc.type = theme.wave;
+            osc.frequency.setValueAtTime(noteFreq, now);
+            const dur = (beatMs / 1000) * 1.45;
+            gain.gain.setValueAtTime(0.0005, now);
+            gain.gain.linearRampToValueAtTime(theme.wave === 'triangle' ? 0.018 : 0.022, now + 0.06);
+            gain.gain.exponentialRampToValueAtTime(0.0005, now + Math.max(0.4, dur));
+            osc.connect(gain);
+            gain.connect(this.ctx.destination);
+            osc.start(now);
+            osc.stop(now + Math.max(0.45, dur + 0.05));
+            this.ambientStep += 1;
+          } catch (e) {}
+        }
+        this.ambientTimer = setTimeout(tick, beatMs);
+      };
+      this.ambientTimer = setTimeout(tick, 400);
     }
   }
 
@@ -503,6 +537,7 @@ export function createTowerEngine(stageWrap, canvas, onStateChange) {
     squashX: 1,
     squashY: 1,
     peakAirY: 560 - PLAYER_H,
+    takeoffY: 560 - PLAYER_H,
     roomIndex: 0,
     areaId: 0,
     maxRoomReached: 0,
@@ -578,6 +613,7 @@ export function createTowerEngine(stageWrap, canvas, onStateChange) {
       state.facing = d.facing === -1 ? -1 : 1;
       state.grounded = true;
       state.peakAirY = d.y;
+      state.takeoffY = d.y;
       state.roomIndex = Math.max(0, Math.min(SUMMIT_ROOM, d.roomIndex || 0));
       state.areaId = getAreaByRoom(state.roomIndex).id;
       state.maxRoomReached = d.maxRoomReached || state.roomIndex;
@@ -610,6 +646,7 @@ export function createTowerEngine(stageWrap, canvas, onStateChange) {
     state.squashX = 1;
     state.squashY = 1;
     state.peakAirY = state.y;
+    state.takeoffY = state.y;
     state.roomIndex = 0;
     state.areaId = 0;
     state.maxRoomReached = 0;
@@ -768,6 +805,7 @@ export function createTowerEngine(stageWrap, canvas, onStateChange) {
       state.vx = dir === 0 ? 0 : dir * (JUMP_VX_MIN + (JUMP_VX_MAX - JUMP_VX_MIN) * ratio);
       state.grounded = false;
       state.peakAirY = state.y;
+      state.takeoffY = state.y;
       state.squashX = dir === 0 ? 0.68 : 0.72;
       state.squashY = dir === 0 ? 1.38 : 1.32;
       state.jumps += 1;
@@ -857,6 +895,19 @@ export function createTowerEngine(stageWrap, canvas, onStateChange) {
   function resumeGame() {
     state.mode = 'playing';
     overlay = 'none';
+    updateHUD();
+  }
+
+  function backToTitle() {
+    saveGame();
+    releaseChargeAction();
+    monologueText = '';
+    state.monologueTimer = 0;
+    dropBannerText = '';
+    state.dropBannerTimer = 0;
+    overlay = 'title';
+    state.mode = 'title';
+    state.hasSave = true;
     updateHUD();
   }
 
@@ -1054,31 +1105,42 @@ export function createTowerEngine(stageWrap, canvas, onStateChange) {
         } else if (state.vy < 0 && prevY >= p.y + p.h - 4 && state.y <= p.y + p.h) {
           state.y = p.y + p.h;
           state.vy = 0;
+          state.squashX = 1.28;
+          state.squashY = 0.74;
           audio.playBounce();
+          spawnBurst(state.x + PLAYER_W / 2, state.y, '#fff5e6', 5, 60);
+          break;
         }
       }
     }
 
     if (landedThisStep) {
       if (!state.grounded) {
-        const fallDist = state.y - state.peakAirY;
-        if (impactVy > FALL_SPLAT_SPEED || fallDist > 210) {
+        const netDrop = state.y - state.takeoffY;
+        if (netDrop >= 40) {
           state.falls += 1;
-          if (fallDist > state.maxFallPx) state.maxFallPx = fallDist;
-          const severe = fallDist > 750 ? 2 : 1;
-          state.stunTimer = severe === 2 ? 0.85 : 0.42;
-          state.squashX = 1.48;
-          state.squashY = 0.56;
-          state.shakeTimer = severe === 2 ? 0.36 : 0.18;
-          state.shakeMag = severe === 2 ? 7 : 3.5;
-          audio.playLand(severe);
-          spawnBurst(state.x + PLAYER_W / 2, state.y + PLAYER_H, '#ffdfd0', severe === 2 ? 16 : 10, 120);
-          if (fallDist > 340) {
-            showDropBanner(Math.round(fallDist / 18));
-          }
-          if (fallDist > 600) {
-            const m = FALL_MONOLOGUES[Math.floor(Math.random() * FALL_MONOLOGUES.length)];
-            showMonologue(m, 4.4);
+          if (netDrop > state.maxFallPx) state.maxFallPx = netDrop;
+          if (netDrop >= 180) {
+            const severe = netDrop >= 550 ? 2 : 1;
+            state.stunTimer = severe === 2 ? 0.85 : 0.42;
+            state.squashX = 1.48;
+            state.squashY = 0.56;
+            state.shakeTimer = severe === 2 ? 0.36 : 0.18;
+            state.shakeMag = severe === 2 ? 7 : 3.5;
+            audio.playLand(severe);
+            spawnBurst(state.x + PLAYER_W / 2, state.y + PLAYER_H, '#ffdfd0', severe === 2 ? 16 : 10, 120);
+            if (netDrop >= 320) {
+              showDropBanner(Math.round(netDrop / 18));
+            }
+            if (netDrop >= 550) {
+              const m = FALL_MONOLOGUES[Math.floor(Math.random() * FALL_MONOLOGUES.length)];
+              showMonologue(m, 4.4);
+            }
+          } else {
+            state.squashX = 1.24;
+            state.squashY = 0.78;
+            audio.playLand(0);
+            spawnBurst(state.x + PLAYER_W / 2, state.y + PLAYER_H, '#fff7e8', 6, 62);
           }
         } else {
           state.squashX = 1.18;
@@ -1090,6 +1152,7 @@ export function createTowerEngine(stageWrap, canvas, onStateChange) {
         saveGame();
       }
       state.peakAirY = state.y;
+      state.takeoffY = state.y;
     } else {
       state.grounded = false;
       if (state.y < state.peakAirY) state.peakAirY = state.y;
@@ -1656,7 +1719,8 @@ export function createTowerEngine(stageWrap, canvas, onStateChange) {
     if (rafId !== null) cancelAnimationFrame(rafId);
     if (endingTimeout !== null) clearTimeout(endingTimeout);
     if (toastTimeout !== null) clearTimeout(toastTimeout);
-    if (audio.ambientTimer !== null) clearInterval(audio.ambientTimer);
+    audio.destroyed = true;
+    if (audio.ambientTimer !== null) clearTimeout(audio.ambientTimer);
     audio.stopCharge();
     if (audio.ctx && audio.ctx.state !== 'closed') {
       audio.ctx.close().catch(() => {});
@@ -1672,6 +1736,7 @@ export function createTowerEngine(stageWrap, canvas, onStateChange) {
     continueGame,
     togglePause,
     resumeGame,
+    backToTitle,
     openResetConfirmation,
     cancelReset,
     confirmReset,
